@@ -2,6 +2,8 @@
 
 *For Chris, Loten, and anyone else who has to live with the winner. Nov 20, 2026.*
 
+> **Update (later on Nov 20):** Mid has been redesigned since this doc was scored — the 64 below grades the *older* design. The redesign (Avery's favored direction) is in `decisions-2026-11-20.md` §4 and is awaiting a rescore. Current state of the whole project: `../STATUS.md`.
+
 We're picking a daily game to build: one shared puzzle a day, 2–5 minutes, the kind of
 thing you play with coffee and then argue about in the group chat. Sixteen ideas survived
 three rounds of brainstorming. Every one is explained and scored below.

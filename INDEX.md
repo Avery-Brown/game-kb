@@ -6,6 +6,7 @@ Read `principles.md` first. Access levels: full = read firsthand · partial = au
 - **[Daily Game Master Plan](https://claude.ai/artifact/1EZRobA1uaX8s1rxyKLV1b)**: the main reference, merging everything below (2026-11-20)
 
 ## Core
+- [STATUS.md](STATUS.md): where the project stands right now — leaders, the Mid redesign, parked/dropped ideas, open decisions, next steps. Read this before the dated notes
 - [principles.md](principles.md): 18 ranked principles, each linked to its sources
 - [glossary.md](glossary.md): terms (MDA, SDT, K-factor, D1/D7...)
 - [CLAUDE.md](CLAUDE.md): how to use and update this KB
@@ -54,12 +55,12 @@ Read `principles.md` first. Access levels: full = read firsthand · partial = au
 - [prompts/brainstorm-best-ideas-2026-11-20.md](prompts/brainstorm-best-ideas-2026-11-20.md): generate new ideas from the Master Plan that beat the current leaders; 10 hard constraints, kill round, mandatory sceptical re-rank (produced Round 3)
 
 ## Our notes
-- [our-notes/ideas-2026-11-20.md](our-notes/ideas-2026-11-20.md): Round 1 — 28 raw one-liners, 10 full idea cards, scored /25
 - [our-notes/ideas-review-2026-11-20.md](our-notes/ideas-review-2026-11-20.md): the Rubric v2 review of Round 1 — canonical per-criterion breakdowns for the original ideas
+- [our-notes/archive/](our-notes/archive/README.md): superseded notes (Round 1's /25-scored ideas live here) — kept for the record, don't plan from them
 - [our-notes/ideas-round2-2026-11-20.md](our-notes/ideas-round2-2026-11-20.md): Round 2 (Ballpark, Halfway Line, Quadrant, Ten Words, Read Receipts) + the Mid rework (Dead Center merged under the Mid name) + a combined /80 ranking
 - [our-notes/ideas-round3-muse-rescore-2026-11-20.md](our-notes/ideas-round3-muse-rescore-2026-11-20.md): the 16 ideas explained and scored for the team (friends-facing). Scores are the final KB-corrected revisions: the original 11 re-based on the KB's full designs, the 5 new ones (The Milk Run, Split Second, Closeout, Now Boarding, Odd One In) KB-rescored in the analysis note below. This is the source of the doc's Game ideas tab
 - [our-notes/ideas-round3-analysis-2026-11-20.md](our-notes/ideas-round3-analysis-2026-11-20.md): the working analysis behind the rescore — 5 new idea cards, the first sceptical pass over the original 11, the KB correction banner, and §9's KB rescore of the 5 new ideas (with originality checks: Traveling Salesman, Blind Buzzer, Price Is Right, Zendo)
-- [our-notes/plan-review-2026-11-20.md](our-notes/plan-review-2026-11-20.md): review of the Master Plan against this KB — what the plan's summary omits (4 parked ideas, the Dead Center variants, the still-blank team "play daily" /20) and the corrections to the first rescore
+- [our-notes/plan-review-2026-11-20.md](our-notes/plan-review-2026-11-20.md): review of the Master Plan against this KB — what the plan's summary omits (4 parked ideas, the Dead Center variants, the then-blank team "play daily" /20) and the corrections to the first rescore; postscript covers the /20 being dropped
 - [our-notes/ideas-100-2026-11-20.md](our-notes/ideas-100-2026-11-20.md): 100 further ideas, each scored and sceptically rescored /80; best: Color Match, Slow Hands, Flag Mixer (63). Five flagged as cousins of KB raw-list entries
 - [our-notes/decisions-2026-11-20.md](our-notes/decisions-2026-11-20.md): **start here for current state.** Every decision from the 2026-11-20 Claude session, including the Mid redesign (instant scoring, Mid-o-meter, AI-seeded answer key) and the AI prompt pipeline
 - [our-notes/](our-notes/README.md): playtests, decisions, reading notes

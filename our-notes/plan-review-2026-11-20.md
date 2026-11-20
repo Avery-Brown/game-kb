@@ -37,6 +37,12 @@ opinion. The single highest-value next step in the whole project is Chris and Lo
 spending ten minutes filling in that column; it can reorder everything, and it's
 question 1 in both the plan's §10 and the KB review's §7.
 
+> **Postscript (later on Nov 20):** the team columns were dropped — scores are final
+> at /80, and "would we play it daily?" continues as an unscored gut check that can
+> veto. Mid was also redesigned the same day. See `decisions-2026-11-20.md` and
+> `../STATUS.md` for the current state; the analysis above stands as written for the
+> documents it reviewed.
+
 ## 2. Design details in the KB that the plan's one-liners hide
 
 - **Halfway Line has a gamble.** Three cuts a day, and one cut can be 🔒 locked: double
