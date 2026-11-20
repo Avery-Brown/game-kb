@@ -4,14 +4,15 @@
 
 ## The short version
 
-Three rounds of ideas are scored. The current leaders are **The Milk Run** and **Mid** (64/80 each) — but Mid has since been **redesigned** (below) and the redesign is what Avery favors; its 64 scores the older design. The immediate work is not more scoring: it's the team's gut checks, a rescore of the Mid redesign, and the first cheap tests.
+Three rounds of ideas are scored. The leader is now the **Mid redesign at 67/80** (rescored 2026-11-20, `our-notes/mid-redesign-rescore-2026-11-20.md`) — the Krillion-style redesign Avery favors. Behind it: The Milk Run and the older Mid design at 64. The immediate work is not more scoring: it's the team's gut checks and the first cheap tests.
 
 ## Leaders (final, KB-corrected scores)
 
 | Idea | /80 | Note |
 | --- | --- | --- |
+| **Mid (redesign)** | **67** | The favored direction — see below |
 | The Milk Run | 64 | New in Round 3. One-page prototype proposed |
-| Mid | 64 | Scores the *older* design — see the redesign below |
+| Mid (older design) | 64 | Superseded by the redesign |
 | Split Second | 63 | Cheapest test in the portfolio: group chat + stopwatches |
 | Closeout | 63 | |
 | Color Match · Slow Hands · Flag Mixer | 63 | Best of the 100-idea batch (`our-notes/ideas-100-2026-11-20.md`) |
@@ -22,9 +23,9 @@ Benchmark: **Krillion itself scores 63** under the same rubric (Muse, 2026-11-20
 
 Full table and breakdowns: `our-notes/ideas-round3-muse-rescore-2026-11-20.md`. Analysis trail: `our-notes/ideas-round3-analysis-2026-11-20.md`.
 
-## The Mid redesign (favored, not yet rescored)
+## The Mid redesign (favored; rescored 67/80)
 
-Avery's pick for marketing: funny, gimmicky, public-opinion-based like Krillion, heavy AI use. "Name the most mid answer" — the answer at the crowd's cumulative 50% point. 5 prompts a day, instant scoring against a pre-set answer key, zones (🔥 too common · 🥣 just right · 🧊 too rare), a live Mid-o-meter, one 🔒 double-down a day, AI roast lines. The answer key starts AI-seeded, then players' gut answers to *tomorrow's* prompts replace the AI as volume grows (~300–500 answers per prompt = fully people-based). Full design: `our-notes/decisions-2026-11-20.md` §4–5. Claude's rough self-score: ~67. **To do:** Muse rescore of the redesign; a starter bank of 30 prompts with answer lists and estimated spreads; a clickable Mid-o-meter prototype.
+Avery's pick for marketing: funny, gimmicky, public-opinion-based like Krillion, heavy AI use. "Name the most mid answer" — the answer at the crowd's cumulative 50% point. 5 prompts a day, instant scoring against a pre-set answer key, zones (🔥 too common · 🥣 just right · 🧊 too rare), a live Mid-o-meter, one 🔒 double-down a day, AI roast lines. The answer key starts AI-seeded, then players' gut answers to *tomorrow's* prompts replace the AI as volume grows (~300–500 answers per prompt = fully people-based). Full design: `our-notes/decisions-2026-11-20.md` §4–5. Muse's rescore: **67/80** (`our-notes/mid-redesign-rescore-2026-11-20.md`) — same total and per-criterion split as Claude's rough self-score, with two grades flagged as resting on unbuilt things: F4 on AI-key believability and C3 on pipeline cost. **To do:** a starter bank of 30 prompts with answer lists and estimated spreads (this is also the test that grades F); a clickable Mid-o-meter prototype.
 
 ## Parked and dropped
 
