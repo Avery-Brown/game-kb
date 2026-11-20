@@ -1,0 +1,28 @@
+# Glossary
+
+- **A/B test:** show two variants to random groups and compare a metric. Needs large samples (~1K+ daily players for small effects).
+- **Aesthetics (MDA):** the emotional responses a game produces in players. The 8 listed: Sensation, Fantasy, Narrative, Challenge, Fellowship, Discovery, Expression, Submission.
+- **Beauty contest (Keynesian):** a game where you win by predicting what others will choose.
+- **Completion rate:** puzzles finished ÷ started.
+- **D1 / D7 / D30:** % of new players who return 1, 7 or 30 days after first playing.
+- **DAU / MAU:** daily / monthly active users. Their ratio is "stickiness".
+- **Dominant strategy:** one approach that always wins. It kills a game's depth.
+- **Dynamics (MDA):** how the mechanics behave at run time, interacting with players.
+- **Endowed progress:** starting people with some progress makes them more likely to finish.
+- **Fake-door test:** a button for a feature that doesn't exist yet, used to measure demand.
+- **Flow:** absorption when challenge matches skill.
+- **Focal / Schelling point:** the answer people converge on without coordinating.
+- **Game feel / juice:** the tactile sensation of control, plus feedback and polish (animation, sound, haptics).
+- **Hook Model:** Trigger → Action → Variable Reward → Investment (Eyal).
+- **IAP:** In-App Purchase.
+- **K-factor:** shares per player × % of recipients who become players. K > 1 = self-sustaining growth.
+- **Lens (Schell):** a set of questions for looking at a design from one angle.
+- **LTV:** lifetime value, the revenue a player generates over their whole time playing.
+- **Mechanics (MDA):** rules, data and algorithms, the game's components.
+- **Near miss:** almost winning. A strong motivator to try again.
+- **PENS:** Player Experience of Need Satisfaction, the SDT-based measure for games.
+- **PWA:** progressive web app, a website installable to the home screen.
+- **SDT:** Self-Determination Theory. The three needs are competence, autonomy and relatedness.
+- **Streak freeze:** protection that keeps a streak alive through a missed day.
+- **Variable reward:** an unpredictable reward, which drives more engagement than a fixed one.
+- **Wizard of Oz test:** a prototype where humans secretly do the work the software will do later.
