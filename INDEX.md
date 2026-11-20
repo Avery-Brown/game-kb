@@ -6,7 +6,7 @@ Read `principles.md` first. Access levels: full = read firsthand · partial = au
 - **[Daily Game Master Plan](https://claude.ai/artifact/1EZRobA1uaX8s1rxyKLV1b)**: the main reference, merging everything below (2026-11-20)
 
 ## Core
-- [principles.md](principles.md): 15 ranked principles, each linked to its sources
+- [principles.md](principles.md): 18 ranked principles, each linked to its sources
 - [glossary.md](glossary.md): terms (MDA, SDT, K-factor, D1/D7...)
 - [CLAUDE.md](CLAUDE.md): how to use and update this KB
 
@@ -48,11 +48,14 @@ Read `principles.md` first. Access levels: full = read firsthand · partial = au
 
 ## Prompts
 - [prompts/brainstorm-10-ideas.md](prompts/brainstorm-10-ideas.md): generate 10 ideas, score 5 of 6 rubric criteria, plan a paper test for the top 3
+- [prompts/restructure-foundation-first.md](prompts/restructure-foundation-first.md): restructure the Master Plan foundation-first, scores out of 80
 - [prompts/review-ideas-and-rubric.md](prompts/review-ideas-and-rubric.md): outside review of Round 1 scores + propose a weighted Rubric v2
 - [prompts/master-synthesis.md](prompts/master-synthesis.md): merge both Claude Docs + the whole KB + later decisions into one master doc
 - [prompts/brainstorm-best-ideas-2026-11-20.md](prompts/brainstorm-best-ideas-2026-11-20.md): generate new ideas from the Master Plan that beat the current leaders; 10 hard constraints, kill round, mandatory sceptical re-rank (produced Round 3)
 
 ## Our notes
+- [our-notes/ideas-2026-11-20.md](our-notes/ideas-2026-11-20.md): Round 1 — 28 raw one-liners, 10 full idea cards, scored /25
+- [our-notes/ideas-review-2026-11-20.md](our-notes/ideas-review-2026-11-20.md): the Rubric v2 review of Round 1 — canonical per-criterion breakdowns for the original ideas
 - [our-notes/ideas-round2-2026-11-20.md](our-notes/ideas-round2-2026-11-20.md): Round 2 (Ballpark, Halfway Line, Quadrant, Ten Words, Read Receipts) + the Mid rework (Dead Center merged under the Mid name) + a combined /80 ranking
 - [our-notes/ideas-round3-muse-rescore-2026-11-20.md](our-notes/ideas-round3-muse-rescore-2026-11-20.md): the 16 ideas explained and scored for the team (friends-facing). Scores are the final KB-corrected revisions: the original 11 re-based on the KB's full designs, the 5 new ones (The Milk Run, Split Second, Closeout, Now Boarding, Odd One In) KB-rescored in the analysis note below. This is the source of the doc's Game ideas tab
 - [our-notes/ideas-round3-analysis-2026-11-20.md](our-notes/ideas-round3-analysis-2026-11-20.md): the working analysis behind the rescore — 5 new idea cards, the first sceptical pass over the original 11, the KB correction banner, and §9's KB rescore of the 5 new ideas (with originality checks: Traveling Salesman, Blind Buzzer, Price Is Right, Zendo)
