@@ -39,7 +39,7 @@ First audience:
 Kill rule:
 ```
 
-## Idea rubric v2 (adopted 2026-11-20) → [ideas-review-2026-11-20](../our-notes/ideas-review-2026-11-20.md)
+## Idea rubric v2 (adopted 2026-11-20) → [ideas-review-2026-11-20](../our-notes/archive/ideas-review-2026-11-20.md)
 Score 1–5 per criterion. Weighted total = Σ weight × (score ÷ 5), out of 100. **Gate:** an idea needs a workable plan for ethics and moderation before it's tested.
 
 | Criterion | Weight | 1 / 3 / 5 |

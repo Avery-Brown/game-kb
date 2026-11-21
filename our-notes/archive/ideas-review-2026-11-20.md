@@ -45,7 +45,7 @@ Weights: Mastery 15, Share 15, the rest 10 each (Claude's part totals 80).
 
 **Blind Six (63)**
 - **Corrections:** v1 Build 5 is fair; content needs daily fact-checking, which is reflected in Cost 4.
-- **Missed risk:** luck dominates when items are close together. Avoid near-ties in values ([gdc-2023-cards-dice-rngs](../sources/talks/gdc-2023-cards-dice-rngs.md): let players manage randomness).
+- **Missed risk:** luck dominates when items are close together. Avoid near-ties in values ([gdc-2023-cards-dice-rngs](../../sources/talks/gdc-2023-cards-dice-rngs.md): let players manage randomness).
 - **Originality:** BlindRank exists (scored vs community consensus, not confirmed daily), and DailyRank is an unclear match.
 - **Improvement:** a difficulty ramp through the week plus sports and pop-culture themes (the Clues by Sam pattern), and a "lock confidence" token to add skill.
 
