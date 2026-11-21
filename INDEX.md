@@ -51,4 +51,4 @@ Read `principles.md` first. Access levels: full = read firsthand · partial = au
 | [newsletters](sources/newsletters/newsletters.md) | newsletter | partial | DoF, MDM, GameDev Reports + monthly refresh routine |
 
 ## Our notes
-- [our-notes/](our-notes/README.md): playtests, decisions, reading notes — Avery's folder has the ideation prompt + Prompt Response 1 (six game cards, awaiting human pick)
+- [our-notes/](our-notes/README.md): playtests, decisions, reading notes — Avery's folder has the ideation prompt + Prompt Response 1 (six game cards, awaiting human pick) + Prompt Response 2 (2 finalists, Contain the Spread and Rule Probe, awaiting human pick)
