@@ -1,15 +1,25 @@
 # Metrics and testing
 
-**Bottom line:** track 5 numbers from the first playtest: D1, D7, completion rate, share rate, K-factor. For a casual puzzle game, ~35% D1 and ~12% D7 is good. Set a rule for when to keep going or stop *before* launch.
+**Bottom line:** track 5 numbers from the first playtest: D1, D7, completion rate, share rate, K-factor. No honest web-specific benchmark exists publicly (see below) — our gate is D7 ≥ 10% in our own friends beta, borrowed from the mobile-puzzle median. Set a rule for when to keep going or stop *before* launch.
 
-## Benchmarks (2025)
-| Metric | Median mobile game | Casual puzzle | Top 10% |
-| --- | --- | --- | --- |
-| D1 | ~22% | 30–40% | ~40%+ |
-| D7 | ~4% | 10–15% | ~12%+ |
-| D30 | <1% | 3–7% | 10%+ (Royal Match ~14%) |
+## Benchmarks (2026, web-first — read the caveats)
 
-Sources: GameAnalytics 2025 via [GameDev Reports](https://gamedevreports.substack.com/p/gameanalytics-mobile-gaming-benchmarks), [Juego Studio](https://www.juegostudio.com/blog/how-to-increase-user-retention-and-increase-your-games-lifetime), [Segwise](https://segwise.ai/blog/mobile-gaming-app-user-retention-strategies.md). Vendors disagree, so treat these as ranges. These figures are for installed apps; a daily web game with a real habit should beat them.
+**No one publishes cohort D1/D7/D30 for a standalone daily web game.** The table we used before was mobile-app vendor data; it is kept in this file's history as a floor, not a target.
+
+| Evidence | Number | How solid |
+| --- | --- | --- |
+| LinkedIn Games return rate (Oct 2024, company-reported) | 80% next day, 76% a week later (84/80 by Mar 2025, 86/82 by Aug 2025) | Primary source, method undefined; measured on *existing* players inside a logged-in platform — a ceiling, not a benchmark |
+| AppLixir casual web games (2024–26, 150+ titles) | D1 40–50%, D7 15–25%, D30 5–10% | Vendor selling ads on these numbers; no cohort definition. Use the low end as a sanity range only |
+| Mobile casual puzzle (GameAnalytics etc.) | D1 30–40%, D7 10–15%, D30 3–7% | Borrowed; installed apps, different funnel |
+| NYT Games | 11.1B plays 2024, 11.2B 2025; no retention % published | Volume only. NYT judges new games on *playing every day for 7 days, and for 30 days* |
+| Clues by Sam (standalone web daily) | 50K+ daily players by early 2026, organic | Scale proof, no retention data |
+
+## Our gates (from our own beta, per the validation ladder)
+- **Paper/prototype:** players ask for tomorrow's puzzle (no number).
+- **Friends beta (~200 players): D7 ≥ 10%** of the new-player cohort, after 3 iterations, or move on. This is the mobile-puzzle median, deliberately — a web daily with a real habit should clear the borrowed floor, and we have no honest web number to replace it with yet.
+- **Habit metrics (NYT-style), reported alongside D7:** % of completers who return within 48h; % of weekly actives playing 3+ days; 7-day and 30-day daily-play streak counts. The Times (London) found a 9-point subscriber-retention gap between playing once a week and playing two consecutive days in a week — consecutive-day play is the signal, so measure it.
+- **Stickiness:** DAU/MAU 20%+ is good generally; a daily-habit game should aim for 40%+. Do not compare our DAU/MAU to LinkedIn's return rates — different denominators.
+- Revisit these gates after our first 1,000-player cohort and replace the borrowed numbers with our own.
 
 ## Definitions
 - **D1/D7/D30:** % of new players returning on that day.

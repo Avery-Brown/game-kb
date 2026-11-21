@@ -30,3 +30,9 @@
 - Push notifications beyond one opt-in daily reminder
 
 Why: Hooked's Manipulation Matrix test, SDT research tying problem play to frustrated needs, and Wordle's "asks nothing of you" restraint as part of its appeal.
+
+## Negative cases (added 2026-11-20)
+- **Heardle** (69M monthly visits at peak, Mar 2022) was shut by Spotify within a year of acquisition. → sources/articles/heardle-spotify-shutdown-2023.md. Peak traffic is a novelty measure; only D7/D30 cohorts distinguish a habit from a fad.
+- **QuizUp** (100M users) died of economics: its founder says trivia has "very good engagement but usually don't have good long-term retention," and it never monetised. → sources/articles/quizup-founder-reflection-2020.md. What *did* retain was social ties between named friends — supports friend leagues over global leaderboards.
+- Retention can be fine and the game still dies: Heardle kept loyal users; it failed its *owner's* metric (click-through to listening) and had no dedicated team. Record whose metric your game must satisfy.
+- **NYT culls routinely:** Digits killed after a 4-month beta, Vertex retired after 5 years. → sources/articles/nyt-digits-beta-retired-2023.md. Plan the end-of-life for players' streaks and stats in advance — Heardle gave players ~3 weeks before their stats vanished.

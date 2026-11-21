@@ -13,7 +13,7 @@
 - **Focal (Schelling) points:** without coordinating, people converge on the obvious answer. Family Feud rewards hitting it, while Krillion and *Pointless* reward avoiding it. Which direction to score is a design knob.
 - **Small rule changes, big effects:** scoring against the mean, median or max changes how much extreme guesses matter (Duffy & Nagel).
 - **Feedback loops:** runaway leaders kill interest (MDA's Monopoly example). Daily resets and percentile ranks help. → [mda-framework](../sources/papers/mda-framework.md)
-- **"Good numbers":** choose tier values that feel good and are easy to reason about. → [gdc-2023-good-numbers](../sources/talks/gdc-2023-good-numbers.md)
+- **"Good numbers":** choose the *progression family* behind your tier values on purpose (linear / polynomial / exponential / diminishing), and check the proportional gaps between tiers — e.g. Krillion's 10/30/60/85/100 is ×3, ×2, ×1.4, ×1.2. → [gdc-2023-good-numbers](../sources/talks/gdc-2023-good-numbers.md)
 
 ## Making scoring hard to game
 - **Self-referential rarity:** the earliest players set rarity for everyone, so early scores are noisy. Options: score against a seeded reference pool, lock scores at end of day, or show "provisional".
