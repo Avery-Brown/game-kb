@@ -8,46 +8,52 @@
 :root {
   --bg: #eef0ff;
   --panel: #ffffff;
-  --ink: #2b2550;
-  --muted: #6e6890;
-  --line: #dcdcf2;
-  --tile: #e4f5e8;
-  --tile-dot: #d0ebd7;
-  --fire-tile: #fff0e6;
-  --rock: #b6b1d2;
-  --rock-hi: #d6d2ec;
-  --moss: #9fd6ab;
-  --fire: #ff7a59;
+  --ink: #231d47;
+  --muted: #565079;
+  --line: #d3d3ee;
+  --tile: #d9f1e0;
+  --tile-dot: #c2e6cc;
+  --tile-edge: #57a06f;
+  --fire-tile: #ffe6d8;
+  --rock: #8a83b6;
+  --rock-hi: #b3addb;
+  --moss: #5fb878;
+  --fire: #ff6a45;
   --fire-hot: #ffd36b;
-  --ghost: #ff9f86;
-  --ice: #9ad7ff;
-  --ice-deep: #5aa9e6;
+  --fire-edge: #c93f22;
+  --ghost: #e8542f;
+  --ice-hi: #e6f6ff;
+  --ice: #62b6f0;
+  --ice-deep: #2f86d0;
+  --ice-ink: #0b2a52;
   --lantern: #ffd35c;
-  --lantern-deep: #f2a93b;
-  --cheek: #ff9fb3;
-  --face: #3a1f2b;
-  --good: #2f9e6a;
-  --bad: #e0556a;
-  --accent: #7b6cf6;
+  --lantern-deep: #e0961f;
+  --lantern-edge: #b97a12;
+  --cheek: #ff8aa3;
+  --face: #2a1520;
+  --good: #1d7a4f;
+  --bad: #c2364e;
+  --accent: #5b4be0;
+  --on-accent: #ffffff;
   --display: "Fredoka", "Avenir Next Rounded", "Arial Rounded MT Bold", system-ui, sans-serif;
   --body: "Nunito", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #1c1838; --panel: #26214a; --ink: #f2efff; --muted: #b3acd8; --line: #3a3466;
-    --tile: #23383a; --tile-dot: #2b4446; --fire-tile: #3d2a33; --rock: #4c4676; --rock-hi: #625c90; --moss: #3f7a5c;
-    --fire: #ff8a66; --fire-hot: #ffe08a; --ghost: #b8655d; --ice: #86ccf8; --ice-deep: #4e95d4;
-    --lantern: #ffd96b; --lantern-deep: #f0a843; --cheek: #ff8fa8; --face: #2a1520;
-    --good: #6fdba3; --bad: #ff8095; --accent: #a99cff; color-scheme: dark;
+    --bg: #1c1838; --panel: #26214a; --ink: #f4f1ff; --muted: #c9c3ea; --line: #433d73;
+    --tile: #2c4a47; --tile-dot: #345753; --tile-edge: #4f8a80; --fire-tile: #4a2c33; --rock: #958ed0; --rock-hi: #b7b1e6; --moss: #5fa883;
+    --fire: #ff8a66; --fire-hot: #ffe08a; --fire-edge: #ffb38f; --ghost: #ff8a6a; --ice-hi: #e8f7ff; --ice: #86ccf8; --ice-deep: #4e95d4; --ice-ink: #0b2a52;
+    --lantern: #ffd96b; --lantern-deep: #f0a843; --lantern-edge: #ffe9a8; --cheek: #ff8fa8; --face: #2a1520;
+    --good: #7fe3b0; --bad: #ff93a3; --accent: #a99cff; --on-accent: #1c1838; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #1c1838; --panel: #26214a; --ink: #f2efff; --muted: #b3acd8; --line: #3a3466;
-  --tile: #23383a; --tile-dot: #2b4446; --fire-tile: #3d2a33; --rock: #4c4676; --rock-hi: #625c90; --moss: #3f7a5c;
-  --fire: #ff8a66; --fire-hot: #ffe08a; --ghost: #b8655d; --ice: #86ccf8; --ice-deep: #4e95d4;
-  --lantern: #ffd96b; --lantern-deep: #f0a843; --cheek: #ff8fa8; --face: #2a1520;
-  --good: #6fdba3; --bad: #ff8095; --accent: #a99cff; color-scheme: dark;
+  --bg: #1c1838; --panel: #26214a; --ink: #f4f1ff; --muted: #c9c3ea; --line: #433d73;
+    --tile: #2c4a47; --tile-dot: #345753; --tile-edge: #4f8a80; --fire-tile: #4a2c33; --rock: #958ed0; --rock-hi: #b7b1e6; --moss: #5fa883;
+    --fire: #ff8a66; --fire-hot: #ffe08a; --fire-edge: #ffb38f; --ghost: #ff8a6a; --ice-hi: #e8f7ff; --ice: #86ccf8; --ice-deep: #4e95d4; --ice-ink: #0b2a52;
+    --lantern: #ffd96b; --lantern-deep: #f0a843; --lantern-edge: #ffe9a8; --cheek: #ff8fa8; --face: #2a1520;
+    --good: #7fe3b0; --bad: #ff93a3; --accent: #a99cff; --on-accent: #1c1838; color-scheme: dark;
 }
 html, body { height: 100%; }
 body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; font-weight: 500; }
@@ -62,7 +68,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: 1.8rem; letter-sp
 h1 .sp { width: 30px; height: 30px; }
 .days { display: flex; gap: 5px; flex-wrap: wrap; }
 .days a { font: 600 13px var(--display); text-decoration: none; color: var(--muted); border: 2px solid var(--line); border-radius: 999px; padding: 3px 11px; background: var(--panel); }
-.days a[aria-current="page"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.days a[aria-current="page"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .days a .done { color: var(--good); margin-left: 4px; }
 .days a[aria-current="page"] .done { color: inherit; }
 .days a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -73,7 +79,7 @@ h1 .sp { width: 30px; height: 30px; }
 .key .sp { width: 20px; height: 20px; }
 .chip { width: 16px; height: 16px; border-radius: 5px; display: inline-block; flex: none; }
 .chip.n { box-shadow: inset 0 0 0 2px var(--ghost); border-radius: 50%; background: var(--fire-tile); }
-.chip.w { background: linear-gradient(160deg, #fff 0%, var(--ice) 38%, var(--ice-deep) 100%); }
+.chip.w { background: linear-gradient(160deg, var(--ice-hi) 0%, var(--ice) 38%, var(--ice-deep) 100%); box-shadow: inset 0 0 0 1.5px var(--ice-deep); }
 
 .status { display: flex; justify-content: space-between; align-items: center; font: 600 14px var(--display); color: var(--muted); font-variant-numeric: tabular-nums; }
 .status b { color: var(--ink); font-weight: 700; }
@@ -86,29 +92,31 @@ h1 .sp { width: 30px; height: 30px; }
 .cell {
   aspect-ratio: 1; max-width: 100%; border: 0; padding: 0; border-radius: 32%;
   background-color: var(--tile); background-image: radial-gradient(var(--tile-dot) 1.2px, transparent 1.4px); background-size: 7px 7px;
+  box-shadow: inset 0 0 0 1.5px var(--tile-edge);
   position: relative; cursor: pointer; display: grid; place-items: center;
   font: inherit; color: inherit; -webkit-tap-highlight-color: transparent;
 }
 .cell:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; z-index: 1; }
 .cell[disabled] { cursor: default; }
 .cell .sp { width: 86%; height: 86%; position: relative; z-index: 1; }
-.cell.rock { background: none; }
+.cell.rock { background: none; box-shadow: none; }
 .cell.rock::before {
   content: ""; position: absolute; inset: 7%; border-radius: 46% 54% 50% 50% / 56% 48% 52% 44%;
   background: radial-gradient(circle at 32% 28%, var(--rock-hi), var(--rock) 70%);
+  box-shadow: inset 0 -2px 0 rgba(20, 10, 60, .22);
 }
 .cell.rock::after { content: ""; position: absolute; width: 26%; height: 16%; top: 16%; right: 20%; border-radius: 50%; background: var(--moss); opacity: .8; }
-.cell.ghost { background-color: var(--fire-tile); background-image: none; box-shadow: inset 0 0 0 2px var(--ghost); }
+.cell.ghost { background-color: var(--fire-tile); background-image: none; box-shadow: inset 0 0 0 2.5px var(--ghost); }
 .cell.ghost::after { content: ""; position: absolute; width: 22%; height: 22%; border-radius: 50%; background: var(--ghost); opacity: .55; animation: twinkle 1.6s ease-in-out infinite; }
-.cell.glow { background-color: var(--fire-tile); background-image: none; }
+.cell.glow { background-color: var(--fire-tile); background-image: none; box-shadow: inset 0 0 0 1.5px var(--fire-edge); }
 .cell.glow .sp { animation: wiggle 2.6s ease-in-out infinite; animation-delay: var(--d, 0s); transform-origin: 50% 90%; }
 .cell.wall {
-  background: linear-gradient(160deg, #ffffff 0%, var(--ice) 34%, var(--ice-deep) 100%);
-  box-shadow: inset 0 -3px 0 rgba(30, 60, 120, .18), 0 2px 0 rgba(30, 60, 120, .12);
+  background: linear-gradient(160deg, var(--ice-hi) 0%, var(--ice) 38%, var(--ice-deep) 100%);
+  box-shadow: inset 0 0 0 1.5px var(--ice-deep), inset 0 -3px 0 rgba(11, 42, 82, .25);
 }
-.cell .wn { font: 700 clamp(12px, 3.8vw, 18px) var(--display); color: #fff; line-height: 1; text-shadow: 0 1px 0 rgba(30, 60, 120, .45); position: relative; z-index: 1; }
-.cell.wall.undo { cursor: pointer; outline: 2.5px dashed var(--ice-deep); outline-offset: 2px; }
-.cell.wall.undo::after { content: "↩"; position: absolute; top: 2px; right: 4px; font: 700 10px var(--display); color: #fff; }
+.cell .wn { font: 700 clamp(12px, 3.8vw, 18px) var(--display); color: var(--ice-ink); line-height: 1; text-shadow: 0 1px 0 rgba(255, 255, 255, .5); position: relative; z-index: 1; }
+.cell.wall.undo { cursor: pointer; outline: 2.5px dashed var(--ink); outline-offset: 2px; }
+.cell.wall.undo::after { content: "↩"; position: absolute; top: 2px; right: 4px; font: 700 10px var(--display); color: var(--ice-ink); }
 .cell.lantern.glow .sp { animation: none; }
 .cell.fresh .sp { animation: pop .42s cubic-bezier(.3, 1.6, .5, 1); }
 .cell.placed { animation: drop .3s cubic-bezier(.3, 1.6, .5, 1); }
@@ -134,7 +142,7 @@ button.btn {
   background: var(--panel); color: var(--ink); border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line);
 }
 button.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
-button.btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 60%, #000); }
+button.btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 60%, #000); }
 button.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 pre.share { margin: 0; font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--bg); border-radius: 14px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
 .small { font-size: .84rem; color: var(--muted); margin: 0; font-weight: 700; }
@@ -185,7 +193,7 @@ function ember(sleepy) {
   const eyes = sleepy
     ? '<path d="M8.9 14.4q1.1.9 2.2 0M12.9 14.4q1.1.9 2.2 0" stroke="var(--face)" stroke-width="1.1" fill="none" stroke-linecap="round"/>'
     : '<circle cx="10" cy="14.4" r="1.1" fill="var(--face)"/><circle cx="14" cy="14.4" r="1.1" fill="var(--face)"/><circle cx="10.35" cy="14" r=".35" fill="#fff"/><circle cx="14.35" cy="14" r=".35" fill="#fff"/>';
-  return '<svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C13.6 6 18.5 8.2 18.5 14.2a6.5 6.5 0 0 1-13 0c0-3.1 1.7-4.8 3.1-6.2.3 1.9 1.1 2.9 2.1 3.3C10.3 8.3 10.9 5.2 12 2.5z" fill="var(--fire)"/>'
+  return '<svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C13.6 6 18.5 8.2 18.5 14.2a6.5 6.5 0 0 1-13 0c0-3.1 1.7-4.8 3.1-6.2.3 1.9 1.1 2.9 2.1 3.3C10.3 8.3 10.9 5.2 12 2.5z" fill="var(--fire)" stroke="var(--fire-edge)" stroke-width=".9" stroke-linejoin="round"/>'
     + '<path d="M12 10.4c1.4 1.8 3.6 3 3.6 5.4a3.6 3.6 0 0 1-7.2 0c0-1.8 1-3 1.8-3.9.2 1 .7 1.4 1.2 1.6-.1-1.2.1-2.2.6-3.1z" fill="var(--fire-hot)"/>'
     + eyes + '<circle cx="8.4" cy="16.3" r="1" fill="var(--cheek)" opacity=".85"/><circle cx="15.6" cy="16.3" r="1" fill="var(--cheek)" opacity=".85"/>'
     + '<path d="M11.1 16.5q.9.8 1.8 0" stroke="var(--face)" stroke-width=".9" fill="none" stroke-linecap="round"/></svg>';
@@ -195,7 +203,7 @@ function lanternSVG(lost) {
     ? '<path d="M9.2 10.6l1.6 1.6M10.8 10.6l-1.6 1.6M13.2 10.6l1.6 1.6M14.8 10.6l-1.6 1.6" stroke="var(--face)" stroke-width="1" stroke-linecap="round"/><path d="M10.6 15.2q1.4-1.1 2.8 0" stroke="var(--face)" stroke-width="1" fill="none" stroke-linecap="round"/>'
     : '<circle cx="10" cy="11.4" r="1" fill="var(--face)"/><circle cx="14" cy="11.4" r="1" fill="var(--face)"/><path d="M10.6 13.5q1.4 1.2 2.8 0" stroke="var(--face)" stroke-width="1" fill="none" stroke-linecap="round"/><circle cx="8.6" cy="13.4" r=".9" fill="var(--cheek)" opacity=".8"/><circle cx="15.4" cy="13.4" r=".9" fill="var(--cheek)" opacity=".8"/>';
   return `<svg class="sp" viewBox="0 0 24 24" aria-hidden="true"${lost ? ' style="opacity:.75"' : ""}><path d="M12 0.8v1.8" stroke="var(--lantern-deep)" stroke-width="1.2"/><rect x="9" y="2.4" width="6" height="2.2" rx="1" fill="var(--lantern-deep)"/>`
-    + `<rect x="5.4" y="4.2" width="13.2" height="15" rx="6.2" fill="var(--lantern)"/><path d="M9.2 5.2v13M14.8 5.2v13" stroke="var(--lantern-deep)" stroke-width=".8" opacity=".55"/>`
+    + `<rect x="5.4" y="4.2" width="13.2" height="15" rx="6.2" fill="var(--lantern)" stroke="var(--lantern-edge)" stroke-width=".9"/><path d="M9.2 5.2v13M14.8 5.2v13" stroke="var(--lantern-deep)" stroke-width=".8" opacity=".55"/>`
     + `<rect x="9" y="18.8" width="6" height="2.2" rx="1" fill="var(--lantern-deep)"/>${face}</svg>`;
 }
 const $ = id => document.getElementById(id);
