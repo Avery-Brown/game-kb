@@ -79,7 +79,7 @@ Any change means re-running all eight, because fixing one can break another.
   - **Mid:** basically a riddle, with no progress and no way to know you're close. Matches the review's low score.
   - **Left on Read:** watch for "perceptual shift" clues; keep deductions incremental. Hints extend interest (Clues by Sam already has double hints).
   - **5 prompts a day** gives parallelism (skip ahead, come back). A **pyramid** bonus could add depth: today's 5 answers feed a final mini-puzzle.
-- **The Eight Filters complement Rubric v2.** Use them as a final check before building: artistic impulse ≈ "would we play it daily"; innovation ≈ originality.
+- **The Eight Filters** work as a final check before building an idea: does it serve the artistic impulse, and is it genuinely innovative?
 - **Our paper tests use friends**, so expect a positive bias. Get at least some players who don't know us ("tissue testers") into round 2, and in friend tests rely on what people *do* (return rates) more than what they say.
 - **Write down the one-line explanation** we give testers and refine it each round. It becomes the game's onboarding.
 - **Interest curve for a 3-minute session:** hook (today's prompt), rising (each answer or slot), rest beats between items, grand finale (the final reveal plus the share card).

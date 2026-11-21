@@ -91,7 +91,7 @@ notes: Read in full from Avery's purchased copy (~/Downloads, 2026-11-20); this 
   - *Self:* the score or rarity reveal.
   - *Tribe:* percentile, friend league, share card.
   - *Hunt:* seeing the crowd's answers.
-- **Finite vs infinite variability is a strong argument for Rubric v2's "mastery" criterion.**
+- **Finite vs infinite variability** is a strong argument that mastery only survives if the content keeps changing.
   - Games driven by the crowd or by other players (Call Your Shot, Fake Out, Bracket) refresh themselves.
   - Fixed-content games (Blind Six, Dead Center) refresh only through new daily content, so their content quality has to stay high.
 - **Investment after the reward:** streak calendar, stats history, rating today's puzzle, suggesting tomorrow's topic. Each one sets up tomorrow's reminder.

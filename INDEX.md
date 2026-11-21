@@ -2,11 +2,7 @@
 
 Read `principles.md` first. Access levels: full = read firsthand · partial = automated read · secondary = summary not from the text · stub = no content yet.
 
-## Master doc
-- **[Daily Game Master Plan](https://claude.ai/artifact/1EZRobA1uaX8s1rxyKLV1b)**: the main reference, merging everything below (2026-11-20)
-
 ## Core
-- [STATUS.md](STATUS.md): where the project stands right now — leaders, the Mid redesign, parked/dropped ideas, open decisions, next steps. Read this before the dated notes
 - [principles.md](principles.md): 18 ranked principles, each linked to its sources
 - [glossary.md](glossary.md): terms (MDA, SDT, K-factor, D1/D7...)
 - [CLAUDE.md](CLAUDE.md): how to use and update this KB
@@ -19,7 +15,7 @@ Read `principles.md` first. Access levels: full = read firsthand · partial = au
 - [metrics-and-testing](topics/metrics-and-testing.md): 2025 benchmarks, definitions, validation ladder, tools, kill rule · metrics
 - [monetization](topics/monetization.md): models compared, evidence, ethics · money
 - [onboarding-and-mobile-ux](topics/onboarding-and-mobile-ux.md): web vs PWA vs native, onboarding, mobile checklist, feel · ux
-- [process-and-ideation](topics/process-and-ideation.md): gated 5-stage pipeline, MDA-first design, ideation, design doc template, rubric · process
+- [process-and-ideation](topics/process-and-ideation.md): gated 5-stage pipeline, MDA-first design, ideation, design doc template · process
 
 ## Sources
 | File | Type | Access | Hook |
@@ -47,17 +43,5 @@ Read `principles.md` first. Access levels: full = read firsthand · partial = au
 | [farout-teardown-2026-11-20](sources/apps/farout-teardown-2026-11-20.md) | app teardown | full (static decompile) | Krillion copy's real rules: bundled rarity priors (not live), 10/25/50/75/100 tiers at 12/3/0.7/0.15%, length-scaled typo budget, blocklist with reasons, share format, monthly streak restore |
 | [newsletters](sources/newsletters/newsletters.md) | newsletter | partial | DoF, MDM, GameDev Reports + monthly refresh routine |
 
-## Prompts
-- [prompts/brainstorm-10-ideas.md](prompts/brainstorm-10-ideas.md): generate 10 ideas, score 5 of 6 rubric criteria, plan a paper test for the top 3
-- [prompts/restructure-foundation-first.md](prompts/restructure-foundation-first.md): restructure the Master Plan foundation-first, scores out of 80
-- [prompts/review-ideas-and-rubric.md](prompts/review-ideas-and-rubric.md): outside review of Round 1 scores + propose a weighted Rubric v2
-- [prompts/master-synthesis.md](prompts/master-synthesis.md): merge both Claude Docs + the whole KB + later decisions into one master doc
-- [prompts/brainstorm-best-ideas-2026-11-20.md](prompts/brainstorm-best-ideas-2026-11-20.md): generate new ideas from the Master Plan that beat the current leaders; 10 hard constraints, kill round, mandatory sceptical re-rank (produced Round 3)
-
 ## Our notes
-- [our-notes/decisions-2026-11-20.md](our-notes/decisions-2026-11-20.md): every decision from the 2026-11-20 Claude session, including the Mid redesign (instant scoring, Mid-o-meter, AI-seeded answer key) and the AI prompt pipeline
-- [our-notes/clean-rerun-2026-11-20.md](our-notes/clean-rerun-2026-11-20.md): **the current idea ranking.** Clean re-run after the earlier scores were archived as single-lineage: calibrated anchors (Wordle 72, Connections 64, Krillion 63), two new gates (day-2, felt-skill), pairwise before points. Shortlist: Mid (redesign) 67, Milk Run (familiar) 64, Closeout 63, Stack Rank 62, Zoom Lock 62
-- [our-notes/gut-checks-2026-11-20.md](our-notes/gut-checks-2026-11-20.md): team gut checks — Loten's first reactions (Split Second "one time playable", Milk Run "sounds like guessing" on random cities); Chris pending
-- [our-notes/ideas-round2-2026-11-20.md](our-notes/ideas-round2-2026-11-20.md): Round 2 idea *designs* (Ballpark, Halfway Line, Quadrant, Ten Words, Read Receipts) + the Mid rework — kept as raw material; its ranking is superseded by the clean re-run
-- [our-notes/archive/](our-notes/archive/README.md): superseded notes — Round 1 (/25 scale) and all the 2026-11-20 scoring rounds, archived as single-lineage. Kept for the record; the ideas are raw material, the scores are void
-- [our-notes/](our-notes/README.md): playtests, decisions, reading notes
+- [our-notes/](our-notes/README.md): playtests, decisions, reading notes — currently empty of project notes
