@@ -1,0 +1,321 @@
+<title>Contain the Spread</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-width column; the board is the hero, the rule sits above it, the result card replaces the hint below. */
+:root {
+  --bg: #e7ebf1;
+  --panel: #f8f9fc;
+  --ink: #141b2a;
+  --muted: #5b6577;
+  --line: #cfd6e2;
+  --tile: #ffffff;
+  --rock: #6f788a;
+  --rock-hi: #848da0;
+  --glow: #f08a24;
+  --glow-hot: #ffcf5a;
+  --ghost: #f3b36c;
+  --ice: #3f8fd6;
+  --ice-soft: #d6e8f8;
+  --star: #d9a400;
+  --good: #23885a;
+  --bad: #c2412d;
+  --display: "Sora", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1320; --panel: #151d2e; --ink: #e9eef7; --muted: #98a3b8; --line: #263147;
+    --tile: #1b2436; --rock: #3a4458; --rock-hi: #4a5570;
+    --glow: #ff9a3c; --glow-hot: #ffd76e; --ghost: #a8642a; --ice: #6fb6f2; --ice-soft: #1c3550;
+    --star: #ffd23f; --good: #5fd39a; --bad: #ff7b66; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1320; --panel: #151d2e; --ink: #e9eef7; --muted: #98a3b8; --line: #263147;
+  --tile: #1b2436; --rock: #3a4458; --rock-hi: #4a5570;
+  --glow: #ff9a3c; --glow-hot: #ffd76e; --ghost: #a8642a; --ice: #6fb6f2; --ice-soft: #1c3550;
+  --star: #ffd23f; --good: #5fd39a; --bad: #ff7b66; color-scheme: dark;
+}
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; }
+.wrap {
+  max-width: 27rem; margin: 0 auto; display: flex; flex-direction: column; gap: 14px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 18px 28px;
+}
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+h1 { font-family: var(--display); font-weight: 800; font-size: 1.55rem; letter-spacing: -0.02em; margin: 0; line-height: 1.1; }
+.num { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.rule { margin: 0; font-size: .98rem; }
+.rule b { font-weight: 700; }
+.key { display: flex; gap: 14px; flex-wrap: wrap; font-size: .85rem; color: var(--muted); }
+.key span { display: inline-flex; align-items: center; gap: 6px; }
+.chip { width: 14px; height: 14px; border-radius: 3px; display: inline-block; flex: none; }
+.chip.g { background: var(--glow); }
+.chip.n { background: transparent; box-shadow: inset 0 0 0 2px var(--ghost); }
+.chip.w { background: var(--ice); }
+.chip.s { background: none; color: var(--star); font-size: 14px; line-height: 14px; text-align: center; width: auto; }
+
+.status { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.status b { color: var(--ink); font-weight: 700; }
+
+.board {
+  display: grid; gap: 4px; padding: 8px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line);
+  grid-template-columns: repeat(var(--cols), 1fr); width: 100%; max-width: 100%; box-sizing: border-box; touch-action: manipulation;
+}
+.cell {
+  aspect-ratio: 1; max-width: 100%; border: 0; padding: 0; border-radius: 7px; background: var(--tile);
+  box-shadow: inset 0 0 0 1px var(--line); position: relative; cursor: pointer; display: grid; place-items: center;
+  font: inherit; color: inherit; -webkit-tap-highlight-color: transparent;
+}
+.cell:focus-visible { outline: 3px solid var(--ice); outline-offset: 2px; z-index: 1; }
+.cell[disabled] { cursor: default; }
+.cell.rock { background: linear-gradient(160deg, var(--rock-hi), var(--rock)); box-shadow: none; }
+.cell.ghost { box-shadow: inset 0 0 0 2.5px var(--ghost); }
+.cell.ghost::after { content: ""; position: absolute; inset: 30%; border-radius: 50%; background: var(--ghost); opacity: .35; }
+.cell.glow { background: radial-gradient(circle at 50% 45%, var(--glow-hot), var(--glow) 70%); box-shadow: 0 0 10px -2px var(--glow); }
+.cell.wall { background: var(--ice); box-shadow: inset 0 -3px 0 rgba(0,0,0,.18), inset 0 2px 0 rgba(255,255,255,.35); }
+.cell.lantern .star { color: var(--star); font-size: clamp(16px, 5.5vw, 26px); line-height: 1; position: relative; z-index: 1; }
+.cell.glow.lantern .star { color: #5a2a00; }
+.cell.fresh { animation: catch .32s ease-out; }
+.cell.placed { animation: drop .22s ease-out; }
+.cell.mark { box-shadow: inset 0 0 0 3px var(--ink); }
+@keyframes catch { from { transform: scale(.55); opacity: .4; } to { transform: scale(1); opacity: 1; } }
+@keyframes drop { from { transform: translateY(-18%) scale(1.08); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cell.fresh, .cell.placed { animation: none; } }
+
+.hint { margin: 0; font-size: .92rem; color: var(--muted); min-height: 2.6em; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 12px; }
+.verdict { font-family: var(--display); font-weight: 800; font-size: 1.35rem; margin: 0; letter-spacing: -0.01em; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.fact { display: grid; gap: 2px; }
+.fact .v { font-family: var(--mono); font-weight: 700; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.fact .l { font-size: .78rem; color: var(--muted); }
+.good { color: var(--good); } .bad { color: var(--bad); }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; }
+button.btn {
+  font: 700 .92rem var(--body); border-radius: 10px; padding: 10px 14px; cursor: pointer;
+  background: var(--tile); color: var(--ink); border: 1px solid var(--line);
+}
+button.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+button.btn:focus-visible { outline: 3px solid var(--ice); outline-offset: 2px; }
+pre.share { margin: 0; font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--tile); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+.small { font-size: .82rem; color: var(--muted); margin: 0; }
+.replaying .cell { cursor: default; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Contain the Spread</h1>
+    <span class="num" id="num">Board 1 of 3</span>
+  </header>
+  <p class="rule"><b>Drop one wall, then the glow spreads</b> into every open square next to it. Seal it in and lose as few squares as you can. The <span style="color:var(--star)">★</span> lantern can't be walled, and losing it costs 4.</p>
+  <div class="key" aria-hidden="true">
+    <span><i class="chip g"></i>glow</span>
+    <span><i class="chip n"></i>where it goes next</span>
+    <span><i class="chip w"></i>your wall</span>
+  </div>
+  <div class="status"><span>Turn <b id="turn">1</b></span><span>Squares lost <b id="lost">1</b></span></div>
+  <div class="board" id="board" role="grid" aria-label="Game board"></div>
+  <p class="hint" id="hint">Tap a square to drop a wall. Outlined squares are where the glow goes next.</p>
+  <section class="panel" id="result" hidden aria-live="polite">
+    <p class="verdict" id="verdict"></p>
+    <div class="facts">
+      <div class="fact"><span class="v" id="fLost"></span><span class="l">squares lost</span></div>
+      <div class="fact"><span class="v" id="fPar"></span><span class="l">par (best possible)</span></div>
+      <div class="fact"><span class="v" id="fStar"></span><span class="l">lantern</span></div>
+    </div>
+    <div class="btns">
+      <button class="btn" id="bMine" type="button">Replay my seal</button>
+      <button class="btn" id="bPar" type="button">Watch par</button>
+    </div>
+    <pre class="share" id="share"></pre>
+    <div class="btns">
+      <button class="btn primary" id="bCopy" type="button">Copy result for the group chat</button>
+      <button class="btn" id="bAgain" type="button">Try again for fun</button>
+    </div>
+    <p class="small" id="note"></p>
+  </section>
+</div>
+
+<script>
+/*ENGINE*/
+/*BOARDS*/
+
+const SHARE_URL = "/*SHARE_URL*/";
+const $ = id => document.getElementById(id);
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+function dayFromHash() {
+  const m = /^#day-(\d+)$/.exec(location.hash || "");
+  const d = m ? Number(m[1]) : 1;
+  return d >= 1 && d <= BOARDS.length ? d : 1;
+}
+
+let day, b, par, s, cells = [], replaying = false, practice = false, firstTry = null, fresh = new Set(), placedAt = -1, frontCount = 0;
+
+function setup(d, saved) {
+  day = d; b = parseBoard(BOARDS[d - 1]);
+  par = solve(b, newState(b));
+  firstTry = store.get("cts-v1-day-" + d);
+  practice = !!(saved && saved.practice);
+  $("num").textContent = `Board ${d} of ${BOARDS.length}`;
+  const board = $("board");
+  board.style.setProperty("--cols", b.w);
+  board.innerHTML = ""; cells = [];
+  for (let i = 0; i < b.size; i++) {
+    const c = document.createElement("button");
+    c.type = "button"; c.className = "cell"; c.dataset.i = i;
+    c.addEventListener("click", () => tap(i));
+    board.appendChild(c); cells.push(c);
+  }
+  const moves = saved && saved.moves ? saved.moves : (!practice && firstTry ? firstTry.moves : []);
+  s = newState(b); frontCount = 0;
+  for (const m of moves) step(m, true);
+  fresh.clear(); placedAt = -1;
+  render();
+}
+
+// Place a wall and spread; quiet = rebuilding from saved moves.
+function step(i, quiet) {
+  const f = frontier(b, s);
+  if (f.includes(i)) frontCount++;
+  const before = s.glow.slice();
+  s = play(b, s, i);
+  // If no wall can be placed but the glow can still move, it keeps spreading.
+  while (!isSealed(b, s) && !anyWall()) { const t = { glow: s.glow.slice(), wall: s.wall.slice(), turn: s.turn + 1, moves: s.moves.slice() }; for (const j of frontier(b, t)) t.glow[j] = 1; s = t; }
+  if (!quiet) { fresh = new Set(); for (let k = 0; k < b.size; k++) if (s.glow[k] && !before[k]) fresh.add(k); placedAt = i; }
+}
+function anyWall() { for (let i = 0; i < b.size; i++) if (canWall(b, s, i)) return true; return false; }
+
+function tap(i) {
+  if (replaying || isSealed(b, s) || !canWall(b, s, i)) {
+    if (!replaying && i === b.lantern && !isSealed(b, s) && !s.glow[i]) $("hint").textContent = "The lantern can't be walled. Protect it by walling around it.";
+    return;
+  }
+  step(i, false);
+  if (isSealed(b, s) && !practice && !firstTry) {
+    firstTry = { moves: s.moves.slice(), lost: score(b, s), at: Date.now() };
+    store.set("cts-v1-day-" + day, firstTry);
+  }
+  render();
+  snapshot();
+}
+
+function paint(state, mark) {
+  const f = isSealed(b, state) ? [] : frontier(b, state);
+  for (let i = 0; i < b.size; i++) {
+    const c = cells[i];
+    const cls = ["cell"];
+    let label;
+    if (b.rock[i]) { cls.push("rock"); label = "rock"; }
+    else if (state.wall[i]) { cls.push("wall"); label = "wall"; if (i === placedAt && !replaying) cls.push("placed"); }
+    else if (state.glow[i]) { cls.push("glow"); label = "glow"; if (fresh.has(i)) cls.push("fresh"); }
+    else if (f.includes(i)) { cls.push("ghost"); label = "glow goes here next"; }
+    else label = "open";
+    if (i === b.lantern) { cls.push("lantern"); label = (state.glow[i] ? "lantern, lost" : "lantern") + (f.includes(i) ? ", glow goes here next" : ""); }
+    if (mark === i) cls.push("mark");
+    c.className = cls.join(" ");
+    c.innerHTML = i === b.lantern ? '<span class="star" aria-hidden="true">★</span>' : "";
+    const y = (i / b.w | 0) + 1, x = i % b.w + 1;
+    c.setAttribute("aria-label", `Row ${y}, column ${x}: ${label}`);
+    c.disabled = replaying || isSealed(b, state) || !canWall(b, state, i);
+  }
+}
+
+function render() {
+  paint(s);
+  const done = isSealed(b, s);
+  $("turn").textContent = done ? s.turn : s.turn + 1;
+  $("lost").textContent = glowCount(s) + (lanternLost(b, s) ? " + ★" : "");
+  const f = frontier(b, s);
+  if (!done) {
+    $("hint").textContent = s.turn === 0
+      ? "Tap a square to drop a wall. Outlined squares are where the glow goes next."
+      : f.length === 1 ? "One gap left. Wall it to seal the glow in." : `The glow will take ${f.length} squares next turn unless you block one.`;
+    $("result").hidden = true;
+    return;
+  }
+  $("hint").textContent = "Sealed.";
+  showResult();
+}
+
+function styleOf(rec) {
+  // Rebuild the run to count walls placed right on the glow's front.
+  let t = newState(b), front = 0;
+  for (const m of rec.moves) { if (frontier(b, t).includes(m)) front++; t = play(b, t, m); }
+  return { front, walls: rec.moves.length, chased: front * 2 >= rec.moves.length };
+}
+
+function shareText(rec) {
+  let t = newState(b); for (const m of rec.moves) t = play(b, t, m);
+  const lost = glowCount(t), star = lanternLost(b, t), sc = score(b, t), over = sc - par.best;
+  const st = styleOf(rec);
+  const fires = "🔥".repeat(Math.min(lost, 8)) + (lost > 8 ? "…" : "");
+  return [
+    `Contain the Spread #${day}`,
+    `${fires} ${lost} lost${star ? " + ★ lantern (+4)" : ""} · par ${par.best} ${over === 0 ? "✅" : `(+${over})`}`,
+    `${star ? "💥 lantern lost" : "⭐ lantern saved"} · ${st.chased ? "🏃 chased the front" : "🧱 fenced ahead"} · ${st.walls} walls`,
+    SHARE_URL + "#day-" + day,
+  ].join("\n");
+}
+
+function showResult() {
+  const rec = practice ? { moves: s.moves } : (firstTry || { moves: s.moves });
+  let t = newState(b); for (const m of rec.moves) t = play(b, t, m);
+  const sc = score(b, t), over = sc - par.best, star = lanternLost(b, t);
+  $("result").hidden = false;
+  $("verdict").textContent = over === 0 ? "Par. That's the best seal there is." : over <= 3 ? `Sealed, ${over} over par.` : `Sealed, ${over} over par. Watch how par does it.`;
+  $("fLost").textContent = glowCount(t) + (star ? "+4" : "");
+  $("fLost").className = "v " + (over === 0 ? "good" : "");
+  $("fPar").textContent = par.best;
+  $("fStar").textContent = star ? "lost" : "saved";
+  $("fStar").className = "v " + (star ? "bad" : "good");
+  $("share").textContent = shareText(firstTry || rec);
+  $("bAgain").textContent = practice ? "Try again" : "Try again for fun";
+  $("note").textContent = practice
+    ? "Practice run. Your result for the group chat is still your first try."
+    : "Your first try is the one that counts. Board " + (day < BOARDS.length ? (day + 1) + " comes tomorrow." : day + " was the last one. Thanks for playing!");
+}
+
+function replay(moves) {
+  if (replaying) return;
+  replaying = true; document.body.classList.add("replaying");
+  let t = newState(b), k = 0; fresh = new Set(); placedAt = -1;
+  paint(t);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tick = () => {
+    if (k >= moves.length) { replaying = false; document.body.classList.remove("replaying"); fresh.clear(); render(); return; }
+    const before = t.glow.slice(); t = play(b, t, moves[k]);
+    fresh = new Set(); for (let j = 0; j < b.size; j++) if (t.glow[j] && !before[j]) fresh.add(j);
+    paint(t, moves[k]); k++;
+    setTimeout(tick, reduce ? 900 : 650);
+  };
+  setTimeout(tick, 500);
+}
+
+$("bMine").addEventListener("click", () => replay((practice ? s : (firstTry || s)).moves));
+$("bPar").addEventListener("click", () => replay(par.line));
+$("bAgain").addEventListener("click", () => { practice = true; s = newState(b); fresh.clear(); placedAt = -1; render(); snapshot(); });
+$("bCopy").addEventListener("click", () => {
+  const text = $("share").textContent, btn = $("bCopy");
+  const done = ok => { btn.textContent = ok ? "Copied" : "Select the text above and copy it"; setTimeout(() => btn.textContent = "Copy result for the group chat", 2200); };
+  try { navigator.clipboard.writeText(text).then(() => done(true), () => { selectShare(); done(false); }); }
+  catch (e) { selectShare(); done(false); }
+});
+function selectShare() { const r = document.createRange(); r.selectNodeContents($("share")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+
+function snapshot() { return { day, moves: s.moves.slice(), practice }; }
+window.claude?.hot?.snapshot?.(snapshot);
+window.addEventListener("hashchange", () => setup(dayFromHash()));
+function start(data) { const d = data && data.day ? data.day : dayFromHash(); setup(d, data && data.day === dayFromHash() ? data : null); }
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
