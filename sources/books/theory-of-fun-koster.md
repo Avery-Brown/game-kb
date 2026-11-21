@@ -48,8 +48,8 @@ notes: 2nd edition read from Avery's copy (2026-11-20). Chapters 2–8 (the core
 
 ## How this applies to our daily game
 - **A daily puzzle is a partial cure for boredom.** New content each day means new patterns. But players will still master the *meta*: the strategy, the scoring, the kinds of prompts. Watch for the "I've figured it out" moment in playtests (Koster's boredom sign 1 or 6).
-- **Crowd-relative scoring builds in variables from outside the rules** (other people's psychology). This is Koster's strongest argument for Call Your Shot, Bracket + Locks and Fake Out. For fixed-answer games (Blind Six, Dead Center), the *content itself* has to keep varying the patterns: categories, list types, how far apart the stats are.
-- **Run each Round 1 idea through his checklist.** For example, Blind Six is weak on "preparation" and "multiple abilities". A "double down" choice and variety in categories help.
+- **Crowd-relative scoring builds in variables from outside the rules** (other people's psychology) — the strongest argument for crowd-based designs. For fixed-answer games, the *content itself* has to keep varying the patterns: categories, list types, how far apart the stats are.
+- **Run each candidate idea through his checklist.** Where an idea is weak on "preparation" or "multiple abilities", a "double down" choice and variety in categories help.
 - **Mastery Problem:** design for both ends. Friend leagues and percentiles keep beginners in. Hard days (the Sunday difficulty curve) and a top tier keep experts challenged.
 - **Expect exploits and cheating** (answer sites, lookups). Plan for them; they're a sign people are engaging.
 - **One lesson per game:** decide what the game teaches (e.g. "reading the crowd", "calibrating your knowledge") and cut any feature that doesn't serve it.

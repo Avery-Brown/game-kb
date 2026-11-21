@@ -35,9 +35,9 @@ notes: Read from Avery's copy (2009 edition). Read in full ch. 1 (definition), c
 
 ## How this applies to our daily game
 - **The reveal is our "game feel" moment.** Stage it as one idea at a time: reveal each answer or slot in sequence, never all at once.
-- **Make wrong answers fun to see.** In Dead Center or Blind Six, being "off by 7" should be funny or satisfying to watch (a playful animation, a sound), not a dull red X. Players see their misses more often than their perfect scores.
+- **Make wrong answers fun to see.** In a guessing game, being "off by 7" should be funny or satisfying to watch (a playful animation, a sound), not a dull red X. Players see their misses more often than their perfect scores.
 - **Every tap acknowledged within 100 ms:** a button press, a haptic tick, a highlight. Then animate the slower reveal on top.
-- **Avoid input ambiguity.** For Blind Six's slot placement, use one clear gesture: tap a slot, not tap-or-drag. Keep one mode per screen.
+- **Avoid input ambiguity.** For slot placement, use one clear gesture: tap a slot, not tap-or-drag. Keep one mode per screen.
 - **Depth for free:** show solve time (optional), add a friend leaderboard, and post percentiles.
 - **Pick one art abstraction and stick to it.** Farout's submarine theme is a good example of a single consistent identity. Iconic beats realistic.
 - **Use haptics and sound carefully:** haptic on lock-in and reveal; sound off by default but well designed (see topics/onboarding-and-mobile-ux.md).

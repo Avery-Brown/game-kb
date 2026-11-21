@@ -71,14 +71,12 @@ Any change means re-running all eight, because fixing one can break another.
    - Script what you say up front. The refined script becomes your tutorial.
    - **Watch faces, not screens.** Expressions reveal what surveys never will.
 
-## How this applies to our daily game
-- **Triangularity is the strongest argument for the 🐑/🦄 bet and the 🔒 lock picks.** Call Your Shot and Bracket + Locks have it built in. Blind Six and Dead Center don't yet. Candidate fix: a once-a-day "double down" on one slot or answer.
-- **Check each Round 1 idea against the puzzle principles:**
-  - **Blind Six:** clear goal ✓, easy start ✓, visible progress ✓ (slots fill up), solvability ✓ (true stats). Gradual difficulty needs work: put an easy item first.
-  - **Dead Center:** partial credit for being close turns a riddle into a puzzle ✓ (principle 3). Revealing the true ranked list afterwards is principle 9: the reveal *is* the payoff.
-  - **Mid:** basically a riddle, with no progress and no way to know you're close. Matches the review's low score.
-  - **Left on Read:** watch for "perceptual shift" clues; keep deductions incremental. Hints extend interest (Clues by Sam already has double hints).
-  - **5 prompts a day** gives parallelism (skip ahead, come back). A **pyramid** bonus could add depth: today's 5 answers feed a final mini-puzzle.
+## How this applies to a daily game
+- **Triangularity argues for a bet or lock pick:** a once-a-day "double down" on one slot or answer gives a game its risk/reward choice.
+- **Check any candidate against the puzzle principles:** clear goal, easy start, visible progress as slots fill, solvability from true data. Gradual difficulty needs work: put an easy item first.
+- **Partial credit for being close** turns a riddle into a puzzle (principle 3), and revealing the true answer afterwards is principle 9: the reveal *is* the payoff. A pure riddle, with no progress and no way to know you're close, fails both.
+- **Deduction games:** watch for "perceptual shift" clues; keep deductions incremental. Hints extend interest (Clues by Sam already has double hints).
+- **Several prompts a day** gives parallelism (skip ahead, come back). A **pyramid** bonus could add depth: today's answers feed a final mini-puzzle.
 - **The Eight Filters** work as a final check before building an idea: does it serve the artistic impulse, and is it genuinely innovative?
 - **Our paper tests use friends**, so expect a positive bias. Get at least some players who don't know us ("tissue testers") into round 2, and in friend tests rely on what people *do* (return rates) more than what they say.
 - **Write down the one-line explanation** we give testers and refine it each round. It becomes the game's onboarding.

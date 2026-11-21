@@ -81,7 +81,7 @@ notes: Read in full from Avery's purchased copy (~/Downloads, 2026-11-20); this 
 
 ## How this applies to our daily game
 - **Frequency:** a daily puzzle is already in the Habit Zone on frequency. Perceived utility has to come from fun plus social value.
-- **Internal trigger:** "morning coffee / commute boredom / group chat lull → today's puzzle". Exercise: "Every time I'm waiting for coffee, I open Dead Center."
+- **Internal trigger:** "morning coffee / commute boredom / group chat lull → today's puzzle". Exercise: "Every time I'm waiting for coffee, I open today's puzzle."
 - **External triggers:**
   - *Relationship:* share cards in group chats (growth).
   - *Owned:* one opt-in daily reminder or newsletter (retention). No dark-pattern invites.
@@ -92,8 +92,8 @@ notes: Read in full from Avery's purchased copy (~/Downloads, 2026-11-20); this 
   - *Tribe:* percentile, friend league, share card.
   - *Hunt:* seeing the crowd's answers.
 - **Finite vs infinite variability** is a strong argument that mastery only survives if the content keeps changing.
-  - Games driven by the crowd or by other players (Call Your Shot, Fake Out, Bracket) refresh themselves.
-  - Fixed-content games (Blind Six, Dead Center) refresh only through new daily content, so their content quality has to stay high.
+  - Games driven by the crowd or by other players refresh themselves.
+  - Fixed-content games refresh only through new daily content, so their content quality has to stay high.
 - **Investment after the reward:** streak calendar, stats history, rating today's puzzle, suggesting tomorrow's topic. Each one sets up tomorrow's reminder.
 - **Endowed progress:** start new players with a partly filled streak calendar or progress ring.
 - **Autonomy:** never make players feel obligated (no guilt-trip notifications, no forced signups). Wordle's "it asks nothing of you" fits this.
