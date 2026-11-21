@@ -1,136 +1,161 @@
-<title>Contain the Spread</title>
+<title>Containment</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-/* Layout: one phone-width column; the board is the hero, the rule sits above it, the result card replaces the hint below. */
+/* Layout: one phone-width column; a little night meadow board is the hero, rule above, result card below. */
 :root {
-  --bg: #e7ebf1;
-  --panel: #f8f9fc;
-  --ink: #141b2a;
-  --muted: #5b6577;
-  --line: #cfd6e2;
-  --tile: #ffffff;
-  --rock: #6f788a;
-  --rock-hi: #848da0;
-  --glow: #f08a24;
-  --glow-hot: #ffcf5a;
-  --ghost: #f3b36c;
-  --ice: #3f8fd6;
-  --ice-soft: #d6e8f8;
-  --star: #d9a400;
-  --good: #23885a;
-  --bad: #c2412d;
-  --display: "Sora", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --body: "Atkinson Hyperlegible", "Helvetica Neue", Arial, sans-serif;
+  --bg: #eef0ff;
+  --panel: #ffffff;
+  --ink: #2b2550;
+  --muted: #6e6890;
+  --line: #dcdcf2;
+  --tile: #e4f5e8;
+  --tile-dot: #d0ebd7;
+  --fire-tile: #fff0e6;
+  --rock: #b6b1d2;
+  --rock-hi: #d6d2ec;
+  --moss: #9fd6ab;
+  --fire: #ff7a59;
+  --fire-hot: #ffd36b;
+  --ghost: #ff9f86;
+  --ice: #9ad7ff;
+  --ice-deep: #5aa9e6;
+  --lantern: #ffd35c;
+  --lantern-deep: #f2a93b;
+  --cheek: #ff9fb3;
+  --face: #3a1f2b;
+  --good: #2f9e6a;
+  --bad: #e0556a;
+  --accent: #7b6cf6;
+  --display: "Fredoka", "Avenir Next Rounded", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Nunito", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0d1320; --panel: #151d2e; --ink: #e9eef7; --muted: #98a3b8; --line: #263147;
-    --tile: #1b2436; --rock: #3a4458; --rock-hi: #4a5570;
-    --glow: #ff9a3c; --glow-hot: #ffd76e; --ghost: #a8642a; --ice: #6fb6f2; --ice-soft: #1c3550;
-    --star: #ffd23f; --good: #5fd39a; --bad: #ff7b66; color-scheme: dark;
+    --bg: #1c1838; --panel: #26214a; --ink: #f2efff; --muted: #b3acd8; --line: #3a3466;
+    --tile: #23383a; --tile-dot: #2b4446; --fire-tile: #3d2a33; --rock: #4c4676; --rock-hi: #625c90; --moss: #3f7a5c;
+    --fire: #ff8a66; --fire-hot: #ffe08a; --ghost: #b8655d; --ice: #86ccf8; --ice-deep: #4e95d4;
+    --lantern: #ffd96b; --lantern-deep: #f0a843; --cheek: #ff8fa8; --face: #2a1520;
+    --good: #6fdba3; --bad: #ff8095; --accent: #a99cff; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0d1320; --panel: #151d2e; --ink: #e9eef7; --muted: #98a3b8; --line: #263147;
-  --tile: #1b2436; --rock: #3a4458; --rock-hi: #4a5570;
-  --glow: #ff9a3c; --glow-hot: #ffd76e; --ghost: #a8642a; --ice: #6fb6f2; --ice-soft: #1c3550;
-  --star: #ffd23f; --good: #5fd39a; --bad: #ff7b66; color-scheme: dark;
+  --bg: #1c1838; --panel: #26214a; --ink: #f2efff; --muted: #b3acd8; --line: #3a3466;
+  --tile: #23383a; --tile-dot: #2b4446; --fire-tile: #3d2a33; --rock: #4c4676; --rock-hi: #625c90; --moss: #3f7a5c;
+  --fire: #ff8a66; --fire-hot: #ffe08a; --ghost: #b8655d; --ice: #86ccf8; --ice-deep: #4e95d4;
+  --lantern: #ffd96b; --lantern-deep: #f0a843; --cheek: #ff8fa8; --face: #2a1520;
+  --good: #6fdba3; --bad: #ff8095; --accent: #a99cff; color-scheme: dark;
 }
 html, body { height: 100%; }
-body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; font-weight: 500; }
 .wrap {
   max-width: 27rem; margin: 0 auto; display: flex; flex-direction: column; gap: 14px;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   padding-block: 18px 28px;
 }
-header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-h1 { font-family: var(--display); font-weight: 800; font-size: 1.55rem; letter-spacing: -0.02em; margin: 0; line-height: 1.1; }
-.days { display: flex; gap: 4px; }
-.days a { font: 700 12px var(--mono); letter-spacing: .04em; text-decoration: none; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; background: var(--panel); }
-.days a[aria-current="page"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+h1 { font-family: var(--display); font-weight: 700; font-size: 1.8rem; letter-spacing: -0.01em; margin: 0; line-height: 1; display: flex; align-items: center; gap: 8px; }
+h1 .sp { width: 30px; height: 30px; }
+.days { display: flex; gap: 5px; flex-wrap: wrap; }
+.days a { font: 600 13px var(--display); text-decoration: none; color: var(--muted); border: 2px solid var(--line); border-radius: 999px; padding: 3px 11px; background: var(--panel); }
+.days a[aria-current="page"] { background: var(--accent); color: #fff; border-color: var(--accent); }
 .days a .done { color: var(--good); margin-left: 4px; }
 .days a[aria-current="page"] .done { color: inherit; }
-.days a:focus-visible { outline: 3px solid var(--ice); outline-offset: 2px; }
+.days a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .rule { margin: 0; font-size: .98rem; }
-.rule b { font-weight: 700; }
-.key { display: flex; gap: 14px; flex-wrap: wrap; font-size: .85rem; color: var(--muted); }
+.rule b { font-weight: 800; }
+.key { display: flex; gap: 14px; flex-wrap: wrap; font-size: .86rem; color: var(--muted); font-weight: 700; }
 .key span { display: inline-flex; align-items: center; gap: 6px; }
-.chip { width: 14px; height: 14px; border-radius: 3px; display: inline-block; flex: none; }
-.chip.g { background: var(--glow); }
-.chip.n { background: transparent; box-shadow: inset 0 0 0 2px var(--ghost); }
-.chip.w { background: var(--ice); }
-.chip.s { background: none; color: var(--star); font-size: 14px; line-height: 14px; text-align: center; width: auto; }
+.key .sp { width: 20px; height: 20px; }
+.chip { width: 16px; height: 16px; border-radius: 5px; display: inline-block; flex: none; }
+.chip.n { box-shadow: inset 0 0 0 2px var(--ghost); border-radius: 50%; background: var(--fire-tile); }
+.chip.w { background: linear-gradient(160deg, #fff 0%, var(--ice) 38%, var(--ice-deep) 100%); }
 
-.status { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.status { display: flex; justify-content: space-between; align-items: center; font: 600 14px var(--display); color: var(--muted); font-variant-numeric: tabular-nums; }
 .status b { color: var(--ink); font-weight: 700; }
 
 .board {
-  display: grid; gap: 4px; padding: 8px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line);
+  display: grid; gap: 5px; padding: 10px; border-radius: 22px; background: var(--panel); border: 2px solid var(--line);
   grid-template-columns: repeat(var(--cols), 1fr); width: 100%; max-width: 100%; box-sizing: border-box; touch-action: manipulation;
+  box-shadow: 0 6px 0 var(--line);
 }
 .cell {
-  aspect-ratio: 1; max-width: 100%; border: 0; padding: 0; border-radius: 7px; background: var(--tile);
-  box-shadow: inset 0 0 0 1px var(--line); position: relative; cursor: pointer; display: grid; place-items: center;
+  aspect-ratio: 1; max-width: 100%; border: 0; padding: 0; border-radius: 32%;
+  background-color: var(--tile); background-image: radial-gradient(var(--tile-dot) 1.2px, transparent 1.4px); background-size: 7px 7px;
+  position: relative; cursor: pointer; display: grid; place-items: center;
   font: inherit; color: inherit; -webkit-tap-highlight-color: transparent;
 }
-.cell:focus-visible { outline: 3px solid var(--ice); outline-offset: 2px; z-index: 1; }
+.cell:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; z-index: 1; }
 .cell[disabled] { cursor: default; }
-.cell.rock { background: linear-gradient(160deg, var(--rock-hi), var(--rock)); box-shadow: none; }
-.cell.ghost { box-shadow: inset 0 0 0 2.5px var(--ghost); }
-.cell.ghost::after { content: ""; position: absolute; inset: 30%; border-radius: 50%; background: var(--ghost); opacity: .35; }
-.cell.glow { background: radial-gradient(circle at 50% 45%, var(--glow-hot), var(--glow) 70%); box-shadow: 0 0 10px -2px var(--glow); }
-.cell.wall { background: var(--ice); box-shadow: inset 0 -3px 0 rgba(0,0,0,.18), inset 0 2px 0 rgba(255,255,255,.35); }
-.cell .wn { font: 700 clamp(11px, 3.6vw, 16px) var(--mono); color: #fff; line-height: 1; }
-.cell.wall.undo { cursor: pointer; outline: 2px dashed var(--ice); outline-offset: 2px; }
-.cell.wall.undo::after { content: "↩"; position: absolute; top: 1px; right: 3px; font-size: 10px; color: #fff; opacity: .85; }
-.cell.lantern .star { color: var(--star); font-size: clamp(16px, 5.5vw, 26px); line-height: 1; position: relative; z-index: 1; }
-.cell.glow.lantern .star { color: #5a2a00; }
-.cell.fresh { animation: catch .32s ease-out; }
-.cell.placed { animation: drop .22s ease-out; }
-.cell.mark { box-shadow: inset 0 0 0 3px var(--ink); }
-@keyframes catch { from { transform: scale(.55); opacity: .4; } to { transform: scale(1); opacity: 1; } }
-@keyframes drop { from { transform: translateY(-18%) scale(1.08); } to { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .cell.fresh, .cell.placed { animation: none; } }
+.cell .sp { width: 86%; height: 86%; position: relative; z-index: 1; }
+.cell.rock { background: none; }
+.cell.rock::before {
+  content: ""; position: absolute; inset: 7%; border-radius: 46% 54% 50% 50% / 56% 48% 52% 44%;
+  background: radial-gradient(circle at 32% 28%, var(--rock-hi), var(--rock) 70%);
+}
+.cell.rock::after { content: ""; position: absolute; width: 26%; height: 16%; top: 16%; right: 20%; border-radius: 50%; background: var(--moss); opacity: .8; }
+.cell.ghost { background-color: var(--fire-tile); background-image: none; box-shadow: inset 0 0 0 2px var(--ghost); }
+.cell.ghost::after { content: ""; position: absolute; width: 22%; height: 22%; border-radius: 50%; background: var(--ghost); opacity: .55; animation: twinkle 1.6s ease-in-out infinite; }
+.cell.glow { background-color: var(--fire-tile); background-image: none; }
+.cell.glow .sp { animation: wiggle 2.6s ease-in-out infinite; animation-delay: var(--d, 0s); transform-origin: 50% 90%; }
+.cell.wall {
+  background: linear-gradient(160deg, #ffffff 0%, var(--ice) 34%, var(--ice-deep) 100%);
+  box-shadow: inset 0 -3px 0 rgba(30, 60, 120, .18), 0 2px 0 rgba(30, 60, 120, .12);
+}
+.cell .wn { font: 700 clamp(12px, 3.8vw, 18px) var(--display); color: #fff; line-height: 1; text-shadow: 0 1px 0 rgba(30, 60, 120, .45); position: relative; z-index: 1; }
+.cell.wall.undo { cursor: pointer; outline: 2.5px dashed var(--ice-deep); outline-offset: 2px; }
+.cell.wall.undo::after { content: "↩"; position: absolute; top: 2px; right: 4px; font: 700 10px var(--display); color: #fff; }
+.cell.lantern.glow .sp { animation: none; }
+.cell.fresh .sp { animation: pop .42s cubic-bezier(.3, 1.6, .5, 1); }
+.cell.placed { animation: drop .3s cubic-bezier(.3, 1.6, .5, 1); }
+.cell.mark { box-shadow: inset 0 0 0 3px var(--accent); }
+@keyframes pop { from { transform: scale(.2) translateY(30%); } to { transform: none; } }
+@keyframes drop { from { transform: translateY(-22%) scale(1.12); } to { transform: none; } }
+@keyframes wiggle { 0%, 100% { transform: rotate(-4deg) scale(1); } 50% { transform: rotate(4deg) scale(1.04, .97); } }
+@keyframes twinkle { 0%, 100% { opacity: .25; transform: scale(.8); } 50% { opacity: .7; transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .cell.fresh .sp, .cell.placed, .cell.glow .sp, .cell.ghost::after { animation: none; } }
+.sealed .cell.glow .sp { animation: none; }
 
-.hint { margin: 0; font-size: .92rem; color: var(--muted); min-height: 2.6em; }
-.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 12px; }
-.verdict { font-family: var(--display); font-weight: 800; font-size: 1.35rem; margin: 0; letter-spacing: -0.01em; }
+.hint { margin: 0; font-size: .95rem; color: var(--muted); min-height: 2.6em; font-weight: 700; }
+.panel { background: var(--panel); border: 2px solid var(--line); border-radius: 22px; padding: 18px; display: grid; gap: 12px; box-shadow: 0 6px 0 var(--line); }
+.verdict { font-family: var(--display); font-weight: 700; font-size: 1.45rem; margin: 0; }
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.fact { display: grid; gap: 2px; }
-.fact .v { font-family: var(--mono); font-weight: 700; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
-.fact .l { font-size: .78rem; color: var(--muted); }
+.fact { display: grid; gap: 2px; background: var(--bg); border-radius: 14px; padding: 8px 10px; }
+.fact .v { font-family: var(--display); font-weight: 700; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.fact .l { font-size: .78rem; color: var(--muted); font-weight: 700; }
 .good { color: var(--good); } .bad { color: var(--bad); }
 .btns { display: flex; gap: 8px; flex-wrap: wrap; }
 button.btn {
-  font: 700 .92rem var(--body); border-radius: 10px; padding: 10px 14px; cursor: pointer;
-  background: var(--tile); color: var(--ink); border: 1px solid var(--line);
+  font: 600 .95rem var(--display); border-radius: 999px; padding: 10px 16px; cursor: pointer;
+  background: var(--panel); color: var(--ink); border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line);
 }
-button.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-button.btn:focus-visible { outline: 3px solid var(--ice); outline-offset: 2px; }
-pre.share { margin: 0; font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--tile); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
-.small { font-size: .82rem; color: var(--muted); margin: 0; }
+button.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+button.btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 60%, #000); }
+button.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+pre.share { margin: 0; font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--bg); border-radius: 14px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+.small { font-size: .84rem; color: var(--muted); margin: 0; font-weight: 700; }
 .replaying .cell { cursor: default; }
 </style>
 
 <div class="wrap">
   <header>
-    <h1>Contain the Spread</h1>
+    <h1><span id="mascot" aria-hidden="true"></span>Containment</h1>
     <nav class="days" id="days" aria-label="Boards"></nav>
   </header>
-  <p class="rule"><b>Drop one wall, then the glow spreads</b> into every open square next to it. Seal it in and lose as few squares as you can. Changed your mind? Tap your last wall to take it back. The <span style="color:var(--star)">★</span> lantern can't be walled, and losing it costs 4.</p>
+  <p class="rule"><b>Drop one ice wall, then the embers spread</b> into every open square next to them. Box them in and lose as few squares as you can. Changed your mind? Tap your last wall to take it back. The lantern can't be walled, and losing it costs 4.</p>
   <div class="key" aria-hidden="true">
-    <span><i class="chip g"></i>glow</span>
-    <span><i class="chip n"></i>where it goes next</span>
+    <span id="keyEmber">embers</span>
+    <span><i class="chip n"></i>where they go next</span>
     <span><i class="chip w"></i>your wall</span>
+    <span id="keyLantern">lantern</span>
   </div>
   <div class="status"><span>Turn <b id="turn">1</b></span><span>Squares lost <b id="lost">1</b></span></div>
   <div class="board" id="board" role="grid" aria-label="Game board"></div>
-  <p class="hint" id="hint">Tap a square to drop a wall. Outlined squares are where the glow goes next.</p>
+  <p class="hint" id="hint">Tap a square to drop a wall. Outlined squares are where the embers go next.</p>
   <section class="panel" id="result" hidden aria-live="polite">
     <p class="verdict" id="verdict"></p>
     <div class="facts">
@@ -301,6 +326,23 @@ const BOARDS = [
 
 
 const SHARE_URL = "https://claude.ai/artifact/SbUWJd1HyaWBTd8F5ATX7B";
+function ember(sleepy) {
+  const eyes = sleepy
+    ? '<path d="M8.9 14.4q1.1.9 2.2 0M12.9 14.4q1.1.9 2.2 0" stroke="var(--face)" stroke-width="1.1" fill="none" stroke-linecap="round"/>'
+    : '<circle cx="10" cy="14.4" r="1.1" fill="var(--face)"/><circle cx="14" cy="14.4" r="1.1" fill="var(--face)"/><circle cx="10.35" cy="14" r=".35" fill="#fff"/><circle cx="14.35" cy="14" r=".35" fill="#fff"/>';
+  return '<svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C13.6 6 18.5 8.2 18.5 14.2a6.5 6.5 0 0 1-13 0c0-3.1 1.7-4.8 3.1-6.2.3 1.9 1.1 2.9 2.1 3.3C10.3 8.3 10.9 5.2 12 2.5z" fill="var(--fire)"/>'
+    + '<path d="M12 10.4c1.4 1.8 3.6 3 3.6 5.4a3.6 3.6 0 0 1-7.2 0c0-1.8 1-3 1.8-3.9.2 1 .7 1.4 1.2 1.6-.1-1.2.1-2.2.6-3.1z" fill="var(--fire-hot)"/>'
+    + eyes + '<circle cx="8.4" cy="16.3" r="1" fill="var(--cheek)" opacity=".85"/><circle cx="15.6" cy="16.3" r="1" fill="var(--cheek)" opacity=".85"/>'
+    + '<path d="M11.1 16.5q.9.8 1.8 0" stroke="var(--face)" stroke-width=".9" fill="none" stroke-linecap="round"/></svg>';
+}
+function lanternSVG(lost) {
+  const face = lost
+    ? '<path d="M9.2 10.6l1.6 1.6M10.8 10.6l-1.6 1.6M13.2 10.6l1.6 1.6M14.8 10.6l-1.6 1.6" stroke="var(--face)" stroke-width="1" stroke-linecap="round"/><path d="M10.6 15.2q1.4-1.1 2.8 0" stroke="var(--face)" stroke-width="1" fill="none" stroke-linecap="round"/>'
+    : '<circle cx="10" cy="11.4" r="1" fill="var(--face)"/><circle cx="14" cy="11.4" r="1" fill="var(--face)"/><path d="M10.6 13.5q1.4 1.2 2.8 0" stroke="var(--face)" stroke-width="1" fill="none" stroke-linecap="round"/><circle cx="8.6" cy="13.4" r=".9" fill="var(--cheek)" opacity=".8"/><circle cx="15.4" cy="13.4" r=".9" fill="var(--cheek)" opacity=".8"/>';
+  return `<svg class="sp" viewBox="0 0 24 24" aria-hidden="true"${lost ? ' style="opacity:.75"' : ""}><path d="M12 0.8v1.8" stroke="var(--lantern-deep)" stroke-width="1.2"/><rect x="9" y="2.4" width="6" height="2.2" rx="1" fill="var(--lantern-deep)"/>`
+    + `<rect x="5.4" y="4.2" width="13.2" height="15" rx="6.2" fill="var(--lantern)"/><path d="M9.2 5.2v13M14.8 5.2v13" stroke="var(--lantern-deep)" stroke-width=".8" opacity=".55"/>`
+    + `<rect x="9" y="18.8" width="6" height="2.2" rx="1" fill="var(--lantern-deep)"/>${face}</svg>`;
+}
 const $ = id => document.getElementById(id);
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
@@ -338,6 +380,10 @@ function setup(d, saved) {
   render();
 }
 
+$("mascot").innerHTML = ember(false);
+$("keyEmber").innerHTML = ember(false) + "embers";
+$("keyLantern").innerHTML = lanternSVG(false) + "lantern";
+
 function renderDays() {
   const nav = $("days"); nav.innerHTML = "";
   BOARDS.forEach((_, k) => {
@@ -373,7 +419,7 @@ function undo() {
 function tap(i) {
   if (!replaying && !isSealed(b, s) && i === lastWall()) { undo(); return; }
   if (replaying || isSealed(b, s) || !canWall(b, s, i)) {
-    if (!replaying && i === b.lantern && !isSealed(b, s) && !s.glow[i]) $("hint").textContent = "The lantern can't be walled. Protect it by walling around it.";
+    if (!replaying && i === b.lantern && !isSealed(b, s) && !s.glow[i]) $("hint").textContent = "The lantern can't be walled. Keep it safe by walling around it.";
     return;
   }
   step(i, false);
@@ -400,14 +446,16 @@ function paint(state, mark) {
       if (i === placedAt && !replaying) cls.push("placed");
       if (live && i === state.moves[state.moves.length - 1]) { cls.push("undo"); label += ", tap to take it back"; }
     }
-    else if (state.glow[i]) { cls.push("glow"); label = "glow"; if (fresh.has(i)) cls.push("fresh"); }
-    else if (f.includes(i)) { cls.push("ghost"); label = "glow goes here next"; }
+    else if (state.glow[i]) { cls.push("glow"); label = "ember"; if (fresh.has(i)) cls.push("fresh"); }
+    else if (f.includes(i)) { cls.push("ghost"); label = "embers go here next"; }
     else label = "open";
-    if (i === b.lantern) { cls.push("lantern"); label = (state.glow[i] ? "lantern, lost" : "lantern") + (f.includes(i) ? ", glow goes here next" : ""); }
+    if (i === b.lantern) { cls.push("lantern"); label = (state.glow[i] ? "lantern, lost" : "lantern") + (f.includes(i) ? ", embers go here next" : ""); }
     if (mark === i) cls.push("mark");
     c.className = cls.join(" ");
-    c.innerHTML = i === b.lantern ? '<span class="star" aria-hidden="true">★</span>'
-      : state.wall[i] && !b.rock[i] ? `<span class="wn" aria-hidden="true">${state.moves.indexOf(i) + 1}</span>` : "";
+    c.style.setProperty("--d", (-((i * 0.37) % 2.6)).toFixed(2) + "s");
+    c.innerHTML = i === b.lantern ? lanternSVG(!!state.glow[i])
+      : state.wall[i] && !b.rock[i] ? `<span class="wn" aria-hidden="true">${state.moves.indexOf(i) + 1}</span>`
+      : state.glow[i] ? ember(isSealed(b, state)) : "";
     const y = (i / b.w | 0) + 1, x = i % b.w + 1;
     c.setAttribute("aria-label", `Row ${y}, column ${x}: ${label}`);
     c.disabled = !(live && (canWall(b, state, i) || i === state.moves[state.moves.length - 1]));
@@ -416,19 +464,20 @@ function paint(state, mark) {
 
 function render() {
   paint(s);
+  $("board").classList.toggle("sealed", isSealed(b, s));
   const done = isSealed(b, s);
   $("turn").textContent = done ? s.turn : s.turn + 1;
   $("lost").textContent = glowCount(s) + (lanternLost(b, s) ? " + ★" : "");
   const f = frontier(b, s);
   if (!done) {
     $("hint").textContent = s.turn === 0
-      ? "Tap a square to drop a wall. Outlined squares are where the glow goes next."
-      : (f.length === 1 ? "One gap left. Wall it to seal the glow in." : `The glow will take ${f.length} squares next turn unless you block one.`)
+      ? "Tap a square to drop a wall. Outlined squares are where the embers go next."
+      : (f.length === 1 ? "One gap left. Wall it to box them in." : `The embers will take ${f.length} squares next turn unless you block one.`)
         + (s.moves.length ? ` Tap wall ${s.moves.length} to undo it.` : "");
     $("result").hidden = true;
     return;
   }
-  $("hint").textContent = "Sealed.";
+  $("hint").textContent = "Boxed in! The embers are getting sleepy.";
   showResult();
 }
 
@@ -445,7 +494,7 @@ function shareText(rec) {
   const st = styleOf(rec);
   const fires = "🔥".repeat(Math.min(lost, 8)) + (lost > 8 ? "…" : "");
   return [
-    `Contain the Spread #${day}`,
+    `Containment #${day}`,
     `${fires} ${lost} lost${star ? " + ★ lantern (+4)" : ""} · par ${par.best} ${over === 0 ? "✅" : `(+${over})`}`,
     `${star ? "💥 lantern lost" : "⭐ lantern saved"} · ${st.chased ? "🏃 chased the front" : "🧱 fenced ahead"} · ${st.walls} walls${rec.undos ? ` · ↩️ ${rec.undos} undo${rec.undos === 1 ? "" : "s"}` : ""}`,
     SHARE_URL + "#day-" + day,
