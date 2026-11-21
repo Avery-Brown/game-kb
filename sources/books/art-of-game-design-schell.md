@@ -3,10 +3,10 @@ title: "The Art of Game Design: A Book of Lenses"
 author: Jesse Schell
 type: book
 url: https://www.schellgames.com/art-of-game-design
-access: partial
+access: partial (verified)
 tags: [design-process, lenses, puzzle-design, playtesting, triangularity, risk-reward, interest-curve]
 added: 2026-11-20
-notes: Read from Avery's copy (1st edition, 100 lenses). Read closely the parts that matter for a daily puzzle: the full list of 100 lenses, the Eight Filters (ch. 7), the puzzle chapter (ch. 12, all 10 principles), the triangularity section (ch. 11), the questions for the most relevant lenses, and the 5 playtest questions (ch. 25). Not read in depth: the chapters on story, characters, worlds, teams, clients and pitching. Notes paraphrased, short quotes only.
+notes: Read from Avery's copy (1st edition, 100 lenses). Read closely: the full list of 100 lenses, the Eight Filters (ch. 7), the puzzle chapter (ch. 12, all 10 principles), the triangularity section (ch. 11), the questions for the most relevant lenses, and the 5 playtest questions (ch. 25). Story/world/team/client/pitch chapters skimmed via lens scan only. **Verified 2026-11-20:** every specific claim in this file (Eight Filters, 10 puzzle principles, triangularity, all cited lens numbers/questions, playtest ch. 25) was checked against the full 1st-edition text and confirmed, with one correction (Filter #5). Notes paraphrased, short quotes only.
 ---
 
 ## TL;DR
@@ -20,7 +20,7 @@ Each filter is a question:
 2. Demographics: will the intended audience like it enough?
 3. Experience design: is it well designed?
 4. Innovation: is it new enough?
-5. Business: will it sell, or does it meet our goals?
+5. Business and Marketing: will this game sell? *(An earlier version of this file added "or does it meet our goals" — that clause is our adaptation, not Schell's filter; verified and corrected 2026-11-20.)*
 6. Engineering: can we build it?
 7. Social/community: does it meet our social goals?
 8. Playtesting: do players enjoy it enough?
@@ -41,7 +41,18 @@ Any change means re-running all eight, because fixing one can break another.
 
 ## Triangularity (ch. 11): Lens #33
 - The most interesting choice is **play it safe for a small reward, or take a big risk for a big reward**. Schell's example: Space Invaders' flying saucer is hard, risky and worth 100–300 points.
-- Schell says that about **8 out of 10 prototypes that "just aren't fun"** are missing this kind of choice.
+- Schell says that about **8 out of 10 times someone comes to him for help** with a prototype that "just isn't fun," the game is missing this kind of meaningful choice (verified wording, 2026-11-20).
+
+## More lenses the partial read missed (added from full-text verification, 2026-11-20)
+- **The Eight Filters are Lens #13**, and the 10 puzzle principles close with **Lens #52, the Puzzle** ("which of the ten principles apply to each of my puzzles?") — the natural checklist header. Principle #1 also routes through **Lens #25, Goals**.
+- **Lens #39, Time (ch. 11)** — the most on-target missed lens: session length is determined by design choices; a *hierarchy of time structures* (short rounds inside a larger round) maps directly onto puzzle-within-a-week; closing advice is the vaudeville rule "leave 'em wanting more."
+- **Lens #20, Judgment (ch. 9)** — players have a deep need to be judged, and only hate being judged *unfairly*; games appeal as objective judges. Direct support for percentile/rank scoring.
+- **Lens #34, Skill vs. Chance (ch. 11)** — "Are my players here to be judged (skill), or to take risks (chance)?" plus chance as a cure for tedious stretches — the framing question for any luck element in scoring.
+- **Dynamic balancing warning (ch. 11)** — Schell argues *against* adaptive difficulty: it spoils the sense of a fixed challenge and is exploitable (play badly to get an easier game). Supports one shared, fixed-difficulty daily puzzle over per-player adaptation.
+- **Lens #84, Friendship + Community Tips (ch. 22)** — friendship needs "enough to talk about"; three experience levels (newbie / player / elder) — elders stay for a harder "elder game" and become your loudest advertisers.
+- **Lens #54, Physical Interface / #56, Transparency (ch. 13)** — how touch maps to action; the ideal interface becomes invisible and usable "without thinking" (the no-tutorial test). **Lens #72, Indirect Control (ch. 16)** — guiding via constraints, goals, and interface design instead of instructions: the book's closest thing to tutorial-free onboarding.
+- **Lens #96, Profit (ch. 29)** — four questions only; the book's entire monetization apparatus. Pair with Lens #98, Responsibility.
+- **Honest negative:** the book contains **no habit-formation, streak, or notification content** and nothing on sharing mechanics as now understood — it predates that discourse (2008). Retention/sharing must keep coming from Hooked/Koster/NYT sources.
 
 ## Key lens questions (the ones we'll use most)
 - **#15 Toy:** would it be fun with no goal? Do people want to touch it before they know what to do?
