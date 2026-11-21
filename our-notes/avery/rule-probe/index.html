@@ -1,0 +1,495 @@
+<title>Rule Probe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-width column — two evidence trays (YES / NO) on top, the strip builder and glyph palette below, like a lab bench. */
+:root {
+  --bg: #eceef2;
+  --panel: #f9fafb;
+  --ink: #161a22;
+  --muted: #5d6573;
+  --line: #d3d8e0;
+  --slot: #ffffff;
+  --yes: #1f7a52;
+  --yes-soft: #dff1e8;
+  --no: #b33a2a;
+  --no-soft: #f8e3df;
+  --red: #d55e00;
+  --blue: #0072b2;
+  --yellow: #e0a100;
+  --accent: #3b4bd1;
+  --display: "Sora", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1218; --panel: #171b24; --ink: #e8ebf1; --muted: #9aa2b1; --line: #2a303d; --slot: #1e2330;
+    --yes: #5ccf98; --yes-soft: #15301f; --no: #ff8a75; --no-soft: #3a1c17;
+    --red: #ff7a33; --blue: #4fa8e8; --yellow: #f2c230; --accent: #8e9bff; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1218; --panel: #171b24; --ink: #e8ebf1; --muted: #9aa2b1; --line: #2a303d; --slot: #1e2330;
+  --yes: #5ccf98; --yes-soft: #15301f; --no: #ff8a75; --no-soft: #3a1c17;
+  --red: #ff7a33; --blue: #4fa8e8; --yellow: #f2c230; --accent: #8e9bff; color-scheme: dark;
+}
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; }
+.wrap {
+  max-width: 28rem; margin: 0 auto; display: flex; flex-direction: column; gap: 14px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 18px 28px;
+}
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+h1 { font-family: var(--display); font-weight: 800; font-size: 1.55rem; letter-spacing: -0.02em; margin: 0; line-height: 1.1; }
+.days { display: flex; gap: 4px; }
+.days a { font: 700 12px var(--mono); letter-spacing: .04em; text-decoration: none; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; background: var(--panel); }
+.days a[aria-current="page"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.days a .done { color: var(--yes); margin-left: 4px; }
+.days a[aria-current="page"] .done { color: inherit; }
+.days a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.rule { margin: 0; font-size: .98rem; }
+
+.trays { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tray { border-radius: 12px; padding: 8px; display: grid; gap: 6px; align-content: start; min-width: 0; min-height: 7rem; }
+.tray.yes { background: var(--yes-soft); }
+.tray.no { background: var(--no-soft); }
+.tray h2 { margin: 0; font: 700 12px var(--mono); letter-spacing: .1em; }
+.tray.yes h2 { color: var(--yes); } .tray.no h2 { color: var(--no); }
+.strip {
+  display: flex; gap: 3px; align-items: center; padding: 4px 6px; border-radius: 8px; background: var(--slot);
+  border: 1px solid var(--line); min-height: 34px; cursor: pointer; font: inherit; color: inherit; text-align: left; width: 100%; box-sizing: border-box;
+}
+.strip:focus-visible, .g:focus-visible, .btn:focus-visible, .slot:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.strip .tag { margin-left: auto; font: 600 10px var(--mono); color: var(--muted); }
+.strip.new { animation: pop .3s ease-out; }
+@keyframes pop { from { transform: scale(.85); opacity: .3; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .strip.new { animation: none; } }
+svg.gl { width: 24px; height: 24px; flex: none; display: block; }
+
+.bench { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: grid; gap: 10px; }
+.bench .top { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bench .top b { color: var(--ink); }
+.builder { display: flex; gap: 6px; align-items: center; }
+.slot { width: 44px; height: 44px; border-radius: 10px; border: 2px dashed var(--line); background: var(--slot); display: grid; place-items: center; padding: 0; cursor: pointer; color: inherit; }
+.slot.full { border-style: solid; border-color: var(--ink); }
+.slot svg.gl { width: 32px; height: 32px; }
+.palette { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.g { aspect-ratio: 1; max-width: 100%; border-radius: 9px; border: 1px solid var(--line); background: var(--slot); display: grid; place-items: center; padding: 0; cursor: pointer; color: inherit; }
+.g svg.gl { width: 70%; height: 70%; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { font: 700 .92rem var(--body); border-radius: 10px; padding: 10px 14px; cursor: pointer; background: var(--slot); color: var(--ink); border: 1px solid var(--line); }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.call { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn[disabled] { opacity: .45; cursor: default; }
+.btn.linkish { background: none; border: 0; color: var(--muted); text-decoration: underline; padding: 10px 4px; }
+.hint { margin: 0; font-size: .9rem; color: var(--muted); }
+
+.sortlist { display: grid; gap: 8px; }
+.sortrow { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.sortrow .strip { cursor: default; flex: 1; min-width: 0; }
+.seg { display: flex; border-radius: 9px; overflow: hidden; border: 1px solid var(--line); flex: none; }
+.seg button { font: 700 12px var(--mono); padding: 9px 10px; border: 0; background: var(--slot); color: var(--muted); cursor: pointer; }
+.seg button.on.y { background: var(--yes); color: #fff; } .seg button.on.n { background: var(--no); color: #fff; }
+.mark { font-size: 18px; width: 22px; text-align: center; flex: none; }
+
+.verdict { font-family: var(--display); font-weight: 800; font-size: 1.3rem; margin: 0; }
+.revealrule { margin: 0; font-size: 1.05rem; padding: 10px 12px; border-radius: 10px; background: var(--slot); border: 1px solid var(--line); }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.fact { display: grid; gap: 2px; }
+.fact .v { font-family: var(--mono); font-weight: 700; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.fact .l { font-size: .78rem; color: var(--muted); }
+pre.share { margin: 0; font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--slot); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+.fair { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: .92rem; }
+.fair .btn.on { background: var(--ink); color: var(--bg); }
+.small { font-size: .82rem; color: var(--muted); margin: 0; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Rule Probe</h1>
+    <nav class="days" id="days" aria-label="Rules"></nav>
+  </header>
+  <p class="rule">A hidden rule sorts strips of shapes into <b style="color:var(--yes)">YES</b> and <b style="color:var(--no)">NO</b>. Build strips to test it, then <b>call it</b> and prove you've cracked it by sorting 5 new strips. Fewer tests is better; each wrong sort costs 2.</p>
+
+  <div class="trays">
+    <div class="tray yes"><h2>YES</h2><div id="trayYes" style="display:grid;gap:6px"></div></div>
+    <div class="tray no"><h2>NO</h2><div id="trayNo" style="display:grid;gap:6px"></div></div>
+  </div>
+
+  <section class="bench" id="bench">
+    <div class="top"><span>Your test strip</span><span>Tests <b id="probes">0</b></span></div>
+    <div class="builder" id="builder" aria-label="Test strip, up to 4 shapes"></div>
+    <div class="palette" id="palette" aria-label="Shapes"></div>
+    <div class="btns">
+      <button class="btn primary" id="bTest" type="button">Test this strip</button>
+      <button class="btn" id="bClear" type="button">Clear</button>
+      <button class="btn call" id="bCall" type="button">Call it</button>
+    </div>
+    <p class="hint" id="hint">Tap shapes to build a strip of 1–4, then test it. Tap a strip in a tray to copy it here and change it. Tap a shape in your strip to remove it.</p>
+  </section>
+
+  <section class="bench" id="sort" hidden>
+    <p class="verdict">Sort these 5</p>
+    <p class="hint">Each strip follows the same hidden rule. Mark each one YES or NO.</p>
+    <div class="sortlist" id="sortlist"></div>
+    <div class="btns">
+      <button class="btn primary" id="bSubmit" type="button" disabled>Lock in my answers</button>
+      <button class="btn" id="bBack" type="button">Back to testing</button>
+    </div>
+  </section>
+
+  <section class="bench" id="result" hidden aria-live="polite">
+    <p class="verdict" id="verdict"></p>
+    <p class="revealrule" id="revealRule"></p>
+    <div class="facts">
+      <div class="fact"><span class="v" id="fTests"></span><span class="l">tests used</span></div>
+      <div class="fact"><span class="v" id="fSorted"></span><span class="l">sorted right</span></div>
+      <div class="fact"><span class="v" id="fFewest"></span><span class="l">fewest tests possible</span></div>
+    </div>
+    <div class="sortlist" id="answers"></div>
+    <div class="fair"><span>Was the rule fair?</span>
+      <button class="btn" id="fairY" type="button">👍 Yes</button>
+      <button class="btn" id="fairN" type="button">👎 No</button>
+    </div>
+    <pre class="share" id="share"></pre>
+    <div class="btns">
+      <button class="btn primary" id="bCopy" type="button">Copy result for the group chat</button>
+      <button class="btn" id="bAgain" type="button">Try again for fun</button>
+    </div>
+    <p class="small" id="note"></p>
+  </section>
+  <div class="btns" id="giveupRow"><button class="btn linkish" id="bGiveUp" type="button">Give up and show the rule</button></div>
+</div>
+
+<script>
+// Rule Probe: glyphs, the rule grammar, and the "fewest probes" solver.
+// A glyph is an int 0..17: shape = g % 3, colour = floor(g / 3) % 3, fill = floor(g / 9).
+// A strip is an array of 1-4 glyphs.
+
+const SHAPES = ["circle", "triangle", "square"];
+const COLOURS = ["red", "blue", "yellow"];
+const FILLS = ["solid", "hollow"];
+const ATTRS = [
+  { key: "shape", vals: SHAPES, of: g => g % 3 },
+  { key: "colour", vals: COLOURS, of: g => ((g / 3) | 0) % 3 },
+  { key: "fill", vals: FILLS, of: g => (g / 9) | 0 },
+];
+const glyph = (shape, colour, fill) => SHAPES.indexOf(shape) + 3 * COLOURS.indexOf(colour) + 9 * FILLS.indexOf(fill);
+const describe = g => `${FILLS[(g / 9) | 0]} ${COLOURS[((g / 3) | 0) % 3]} ${SHAPES[g % 3]}`;
+
+// Every value as a test: {a: attr index, v: value index, word}
+const VALUES = [];
+ATTRS.forEach((A, a) => A.vals.forEach((w, v) => VALUES.push({ a, v, word: w })));
+const is = (g, x) => ATTRS[x.a].of(g) === x.v;
+const noun = x => x.a === 0 ? x.word : x.a === 1 ? `${x.word} glyph` : `${x.word} glyph`;
+const plural = { circle: "circles", triangle: "triangles", square: "squares" };
+
+// The rule grammar. Each rule: {id, text (plain words), f(strip) -> bool}
+function buildRules() {
+  const R = [];
+  const add = (id, text, f) => R.push({ id, text, f });
+  for (const x of VALUES) {
+    add(`any:${x.word}`, `Has a ${noun(x)}`, s => s.some(g => is(g, x)));
+    add(`all:${x.word}`, x.a === 0 ? `Only ${plural[x.word]}` : `Every glyph is ${x.word}`, s => s.every(g => is(g, x)));
+    add(`none:${x.word}`, `No ${x.a === 0 ? plural[x.word] : x.word + " glyphs"}`, s => !s.some(g => is(g, x)));
+    add(`first:${x.word}`, `The first glyph is ${x.a === 0 ? "a " + x.word : x.word}`, s => is(s[0], x));
+    add(`last:${x.word}`, `The last glyph is ${x.a === 0 ? "a " + x.word : x.word}`, s => is(s[s.length - 1], x));
+    for (const n of [1, 2]) add(`count:${x.word}=${n}`, `Exactly ${n === 1 ? "one" : "two"} ${x.a === 0 ? (n === 1 ? x.word : plural[x.word]) : x.word} ${x.a === 0 ? "" : n === 1 ? "glyph" : "glyphs"}`.replace(/\s+/g, " ").trim(), s => s.filter(g => is(g, x)).length === n);
+  }
+  // two-attribute "has a ..." (e.g. a hollow triangle, a red square)
+  for (const x of VALUES) for (const y of VALUES) if (x.a < y.a) {
+    const words = [x, y].sort((p, q) => [2, 1, 0].indexOf(p.a) - [2, 1, 0].indexOf(q.a)).map(z => z.word); // fill, colour, shape order
+    add(`any:${x.word}&${y.word}`, `Has a ${words.join(" ")}${x.a !== 0 && y.a !== 0 ? " glyph" : ""}`, s => s.some(g => is(g, x) && is(g, y)));
+  }
+  for (const n of [1, 2, 3, 4]) add(`len=${n}`, `Exactly ${["", "one glyph", "two glyphs", "three glyphs", "four glyphs"][n]}`, s => s.length === n);
+  for (const n of [2, 3]) add(`len>=${n}`, `At least ${n === 2 ? "two" : "three"} glyphs`, s => s.length >= n);
+  ATTRS.forEach((A, a) => {
+    add(`same:${A.key}`, `All glyphs share a ${A.key}`, s => s.every(g => A.of(g) === A.of(s[0])));
+    add(`diff:${A.key}`, `No two glyphs share a ${A.key}`, s => new Set(s.map(A.of)).size === s.length);
+    add(`ends:${A.key}`, `First and last share a ${A.key}`, s => A.of(s[0]) === A.of(s[s.length - 1]));
+    add(`adj:${A.key}`, `Two neighbours share a ${A.key}`, s => s.some((g, i) => i > 0 && A.of(g) === A.of(s[i - 1])));
+    A.vals.forEach((w1, v1) => A.vals.forEach((w2, v2) => { if (v1 !== v2)
+      add(`more:${w1}>${w2}`, `More ${a === 0 ? plural[w1] : w1} than ${a === 0 ? plural[w2] : w2}`, s => s.filter(g => A.of(g) === v1).length > s.filter(g => A.of(g) === v2).length); }));
+  });
+  return R;
+}
+
+// Deterministic random strips for truth tables and probe candidates.
+function rng(seed) { return () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; }; }
+function sampleStrips(n, seed) {
+  const r = rng(seed), out = [];
+  for (let g = 0; g < 18; g++) out.push([g]);
+  for (let g = 0; g < 18; g++) for (let h = 0; h < 18; h++) out.push([g, h]);
+  while (out.length < n) { const len = 3 + (r() < 0.5 ? 0 : 1); out.push(Array.from({ length: len }, () => (r() * 18) | 0)); }
+  return out;
+}
+
+// Rules consistent with the examples, merged when they agree on every sample strip.
+function rivals(rules, examples, sample) {
+  const ok = rules.filter(R => examples.every(e => R.f(e.strip) === e.yes));
+  const seen = new Map();
+  for (const R of ok) { const key = sample.map(s => R.f(s) ? 1 : 0).join(""); if (!seen.has(key)) seen.set(key, R); }
+  return [...seen.values()];
+}
+
+// Fewest probes that are always enough to pin the rule down (worst case), via iterative deepening.
+function fewestProbes(V, queries, maxDepth = 6) {
+  // Distinct ways a probe can split the rival set, as bitmasks (rival i says YES -> bit i).
+  const masks = new Set();
+  for (const q of queries) { let m = 0; V.forEach((R, i) => { if (R.f(q)) m |= 1 << i; }); masks.add(m); }
+  const M = [...masks];
+  const pop = m => { let c = 0; while (m) { m &= m - 1; c++; } return c; };
+  const memo = new Map();
+  function can(set, d) {
+    const n = pop(set);
+    if (n <= 1) return true;
+    if (d === 0 || n > 2 ** d) return false;
+    const key = set * 8 + d;
+    if (memo.has(key)) return memo.get(key);
+    let res = false;
+    const seen = new Set();
+    for (const m of M) {
+      const y = set & m, no = set & ~m;
+      if (!y || !no || seen.has(y)) continue; seen.add(y);
+      if (Math.max(pop(y), pop(no)) > 2 ** (d - 1)) continue;
+      if (can(y, d - 1) && can(no, d - 1)) { res = true; break; }
+    }
+    memo.set(key, res);
+    return res;
+  }
+  const all = (1 << V.length) - 1;
+  for (let d = 0; d <= maxDepth; d++) if (can(all, d)) return d;
+  return Infinity;
+}
+
+
+// The three paper-test rules, found with gen.js (see README). Glyph ints: shape = g % 3, colour = floor(g/3) % 3, fill = floor(g/9).
+const DAYS = [
+  { rule: "any:red", fewest: 1, reveal: "Any strip with something red in it.",
+    examples: [{ yes: true, strip: [12, 0, 8] }, { yes: true, strip: [10] }, { yes: false, strip: [7, 16, 16] }, { yes: false, strip: [13] }],
+    tests: [[0, 0], [8, 17, 8], [4, 9, 5], [3, 13], [6, 11, 15]] },
+  { rule: "any:triangle&hollow", fewest: 2, reveal: "Any strip with a hollow triangle in it.",
+    examples: [{ yes: true, strip: [10, 9] }, { yes: true, strip: [8, 13] }, { yes: false, strip: [8] }, { yes: false, strip: [1, 4, 14] }],
+    tests: [[0, 1], [8, 12, 3], [2, 17], [16, 13], [11, 10, 15]] },
+  { rule: "ends:colour", fewest: 3, reveal: "The first and last glyphs are the same colour. (A single glyph counts.)",
+    examples: [{ yes: true, strip: [17, 15] }, { yes: true, strip: [1, 1] }, { yes: false, strip: [6, 9] }, { yes: false, strip: [0, 6, 13] }],
+    tests: [[15, 11, 6], [2, 12], [9, 8], [4, 14, 0], [16, 7, 7]] },
+];
+
+
+const SHARE_URL = "https://claude.ai/artifact/CfbCkX4o2wQxLwx7NRtvAp";
+const RULES = buildRules();
+const $ = id => document.getElementById(id);
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const COLOR_VAR = ["--red", "--blue", "--yellow"];
+const LETTER = ["R", "B", "Y"];
+
+function glyphSVG(g) {
+  const shape = g % 3, col = ((g / 3) | 0) % 3, hollow = ((g / 9) | 0) === 1;
+  const c = `var(${COLOR_VAR[col]})`;
+  const paint = hollow ? `fill="none" stroke="${c}" stroke-width="3"` : `fill="${c}"`;
+  const body = shape === 0 ? `<circle cx="12" cy="12" r="9" ${paint}/>`
+    : shape === 1 ? `<path d="M12 2.8 L21.5 20.2 H2.5 Z" stroke-linejoin="round" ${paint}/>`
+    : `<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2" ${paint}/>`;
+  const ty = shape === 1 ? 16.6 : 15.4;
+  const letter = `<text x="12" y="${ty}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="8.5" fill="${hollow ? c : "#fff"}">${LETTER[col]}</text>`;
+  return `<svg class="gl" viewBox="0 0 24 24" role="img" aria-label="${describe(g)}">${body}${letter}</svg>`;
+}
+const stripHTML = s => s.map(glyphSVG).join("");
+
+function dayFromHash() {
+  const m = /^#day-(\d+)$/.exec(location.hash || "");
+  const d = m ? Number(m[1]) : 1;
+  return d >= 1 && d <= DAYS.length ? d : 1;
+}
+
+let day, D, rule, st, firstTry, practice = false, lastNew = -1;
+// st: { phase: "probe"|"sort"|"done", draft: [], probes: [{strip, yes}], sorts: [null|bool x5], gaveUp, fair }
+const fresh = () => ({ phase: "probe", draft: [], probes: [], sorts: [null, null, null, null, null], gaveUp: false, fair: null });
+
+function setup(d, saved) {
+  day = d; D = DAYS[d - 1]; rule = RULES.find(r => r.id === D.rule);
+  firstTry = store.get("rp-v1-day-" + d);
+  practice = !!(saved && saved.practice);
+  st = saved && saved.st ? saved.st : (!practice && firstTry ? firstTry : fresh());
+  renderDays();
+  buildPalette();
+  render();
+}
+
+function renderDays() {
+  const nav = $("days"); nav.innerHTML = "";
+  DAYS.forEach((_, k) => {
+    const n = k + 1, a = document.createElement("a");
+    a.href = "#day-" + n;
+    a.innerHTML = `Rule ${n}` + (store.get("rp-v1-day-" + n) ? '<span class="done" aria-label="played">✓</span>' : "");
+    if (n === day) a.setAttribute("aria-current", "page");
+    nav.appendChild(a);
+  });
+}
+
+function buildPalette() {
+  const p = $("palette"); p.innerHTML = "";
+  // rows by colour, then shape, solid before hollow
+  for (let col = 0; col < 3; col++) for (let fill = 0; fill < 2; fill++) for (let sh = 0; sh < 3; sh++) {
+    const g = sh + 3 * col + 9 * fill;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "g"; b.innerHTML = glyphSVG(g);
+    b.setAttribute("aria-label", "Add " + describe(g));
+    b.addEventListener("click", () => { if (st.phase !== "probe" || st.draft.length >= 4) return; st.draft.push(g); render(); save(); });
+    p.appendChild(b);
+  }
+  // order the grid: 6 per row = one colour, solid row of 3 + hollow row of 3
+  [...p.children].forEach((el, i) => el.style.order = i);
+}
+
+function trayStrip(e, label, idx) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "strip" + (idx === lastNew ? " new" : "");
+  b.innerHTML = stripHTML(e.strip) + `<span class="tag">${label}</span>`;
+  b.setAttribute("aria-label", `${e.yes ? "YES" : "NO"}: ${e.strip.map(describe).join(", ")}. Tap to copy into your test strip.`);
+  b.addEventListener("click", () => { if (st.phase !== "probe") return; st.draft = e.strip.slice(); render(); save(); });
+  return b;
+}
+
+function render() {
+  const yes = $("trayYes"), no = $("trayNo");
+  yes.innerHTML = ""; no.innerHTML = "";
+  D.examples.forEach(e => (e.yes ? yes : no).appendChild(trayStrip(e, "ex")));
+  st.probes.forEach((e, i) => (e.yes ? yes : no).appendChild(trayStrip(e, "#" + (i + 1), i)));
+  lastNew = -1;
+  $("probes").textContent = st.probes.length;
+
+  const bl = $("builder"); bl.innerHTML = "";
+  for (let k = 0; k < 4; k++) {
+    const g = st.draft[k];
+    const s = document.createElement("button");
+    s.type = "button"; s.className = "slot" + (g !== undefined ? " full" : "");
+    s.innerHTML = g !== undefined ? glyphSVG(g) : "";
+    s.setAttribute("aria-label", g !== undefined ? `Remove ${describe(g)}` : "Empty slot");
+    s.addEventListener("click", () => { if (g === undefined || st.phase !== "probe") return; st.draft.splice(k, 1); render(); save(); });
+    bl.appendChild(s);
+  }
+  $("bTest").disabled = !st.draft.length;
+  $("bClear").disabled = !st.draft.length;
+
+  $("bench").hidden = st.phase !== "probe";
+  $("sort").hidden = st.phase !== "sort";
+  $("result").hidden = st.phase !== "done";
+  $("giveupRow").hidden = st.phase === "done";
+  if (st.phase === "sort") renderSort();
+  if (st.phase === "done") renderResult();
+}
+
+function renderSort() {
+  const L = $("sortlist"); L.innerHTML = "";
+  D.tests.forEach((t, i) => {
+    const row = document.createElement("div"); row.className = "sortrow";
+    row.innerHTML = `<div class="strip">${stripHTML(t)}</div>`;
+    const seg = document.createElement("div"); seg.className = "seg"; seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Strip " + (i + 1));
+    [["YES", true, "y"], ["NO", false, "n"]].forEach(([lab, v, c]) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = lab;
+      b.className = c + (st.sorts[i] === v ? " on" : ""); b.setAttribute("aria-pressed", st.sorts[i] === v);
+      b.addEventListener("click", () => { st.sorts[i] = v; renderSort(); save(); });
+      seg.appendChild(b);
+    });
+    row.appendChild(seg); L.appendChild(row);
+  });
+  $("bSubmit").disabled = st.sorts.some(v => v === null);
+}
+
+function results() {
+  const truth = D.tests.map(t => rule.f(t));
+  const right = st.gaveUp ? 0 : truth.filter((v, i) => st.sorts[i] === v).length;
+  const errors = 5 - right;
+  return { truth, right, errors, score: st.probes.length + 2 * errors };
+}
+
+function shareText(rec) {
+  const save = st; st = rec; const r = results(); st = save;
+  const n = rec.probes.length;
+  const mags = n ? "🔍".repeat(Math.min(n, 8)) + (n > 8 ? "…" : "") + " " : "";
+  const lines = [`Rule Probe #${day}`];
+  if (rec.gaveUp) lines.push(`${mags}gave up after ${n} test${n === 1 ? "" : "s"}`);
+  else {
+    const marks = r.truth.map((v, i) => rec.sorts[i] === v ? "✅" : "❌").join("");
+    lines.push(`${mags}${n} test${n === 1 ? "" : "s"} · ${marks} ${r.right}/5`);
+    lines.push(`score ${r.score} · fewest possible ${D.fewest}`);
+  }
+  if (rec.fair !== null && rec.fair !== undefined) lines.push(`fair rule? ${rec.fair ? "👍" : "👎"}`);
+  lines.push(SHARE_URL + "#day-" + day);
+  return lines.join("\n");
+}
+
+function renderResult() {
+  const r = results();
+  $("verdict").textContent = st.gaveUp ? "Here's the rule." : r.right === 5 ? (st.probes.length <= D.fewest ? "Cracked it, as fast as possible." : "Cracked it.") : `${r.right} of 5. Close.`;
+  $("revealRule").textContent = D.reveal;
+  $("fTests").textContent = st.probes.length;
+  $("fSorted").textContent = st.gaveUp ? "–" : r.right + "/5";
+  $("fFewest").textContent = D.fewest;
+  const A = $("answers"); A.innerHTML = "";
+  D.tests.forEach((t, i) => {
+    const row = document.createElement("div"); row.className = "sortrow";
+    const ok = !st.gaveUp && st.sorts[i] === r.truth[i];
+    row.innerHTML = `<div class="strip" style="cursor:default">${stripHTML(t)}<span class="tag">${r.truth[i] ? "YES" : "NO"}</span></div><span class="mark" aria-label="${ok ? "right" : "wrong"}">${st.gaveUp ? "" : ok ? "✅" : "❌"}</span>`;
+    A.appendChild(row);
+  });
+  const rec = practice ? st : (firstTry || st);
+  $("fairY").classList.toggle("on", rec.fair === true);
+  $("fairN").classList.toggle("on", rec.fair === false);
+  $("share").textContent = shareText(firstTry || st);
+  $("bAgain").textContent = practice ? "Try again" : "Try again for fun";
+  $("note").textContent = practice
+    ? "Practice run. Your result for the group chat is still your first try."
+    : "Your first try is the one that counts. " + (day < DAYS.length ? `Rule ${day + 1} is up top when you're ready.` : "That was the last rule. Thanks for playing!");
+}
+
+function finish() {
+  st.phase = "done";
+  if (!practice && !firstTry) { firstTry = JSON.parse(JSON.stringify(st)); store.set("rp-v1-day-" + day, firstTry); renderDays(); }
+  render(); save();
+}
+
+$("bTest").addEventListener("click", () => {
+  if (!st.draft.length) return;
+  const strip = st.draft.slice(), yes = rule.f(strip);
+  st.probes.push({ strip, yes }); lastNew = st.probes.length - 1;
+  $("hint").textContent = `${yes ? "YES" : "NO"}. Keep testing, or call it when you think you know the rule.`;
+  render(); save();
+});
+$("bClear").addEventListener("click", () => { st.draft = []; render(); save(); });
+$("bCall").addEventListener("click", () => { st.phase = "sort"; render(); save(); });
+$("bBack").addEventListener("click", () => { st.phase = "probe"; render(); save(); });
+$("bSubmit").addEventListener("click", () => { if (st.sorts.some(v => v === null)) return; finish(); });
+$("bGiveUp").addEventListener("click", () => { st.gaveUp = true; finish(); });
+function setFair(v) {
+  if (!practice && firstTry) { firstTry.fair = v; store.set("rp-v1-day-" + day, firstTry); }
+  st.fair = v; renderResult(); save();
+}
+$("fairY").addEventListener("click", () => setFair(true));
+$("fairN").addEventListener("click", () => setFair(false));
+$("bAgain").addEventListener("click", () => { practice = true; st = fresh(); $("hint").textContent = "Practice run: tap shapes to build a strip, then test it."; render(); save(); });
+$("bCopy").addEventListener("click", () => {
+  const text = $("share").textContent, btn = $("bCopy");
+  const done = ok => { btn.textContent = ok ? "Copied" : "Select the text above and copy it"; setTimeout(() => btn.textContent = "Copy result for the group chat", 2200); };
+  try { navigator.clipboard.writeText(text).then(() => done(true), () => { selectShare(); done(false); }); }
+  catch (e) { selectShare(); done(false); }
+});
+function selectShare() { const r = document.createRange(); r.selectNodeContents($("share")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+
+function snap() { return { day, st: JSON.parse(JSON.stringify(st)), practice }; }
+function save() { /* first-try record is saved in finish(); hot snapshot keeps the in-progress run across page updates */ }
+window.claude?.hot?.snapshot?.(snap);
+window.addEventListener("hashchange", () => setup(dayFromHash()));
+function start(data) { const d = dayFromHash(); setup(d, data && data.day === d ? data : null); }
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>

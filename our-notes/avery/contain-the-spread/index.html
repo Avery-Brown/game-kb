@@ -50,7 +50,12 @@ body { background: var(--bg); color: var(--ink); font-family: var(--body); font-
 }
 header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 h1 { font-family: var(--display); font-weight: 800; font-size: 1.55rem; letter-spacing: -0.02em; margin: 0; line-height: 1.1; }
-.num { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.days { display: flex; gap: 4px; }
+.days a { font: 700 12px var(--mono); letter-spacing: .04em; text-decoration: none; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; background: var(--panel); }
+.days a[aria-current="page"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.days a .done { color: var(--good); margin-left: 4px; }
+.days a[aria-current="page"] .done { color: inherit; }
+.days a:focus-visible { outline: 3px solid var(--ice); outline-offset: 2px; }
 .rule { margin: 0; font-size: .98rem; }
 .rule b { font-weight: 700; }
 .key { display: flex; gap: 14px; flex-wrap: wrap; font-size: .85rem; color: var(--muted); }
@@ -112,7 +117,7 @@ pre.share { margin: 0; font-family: var(--mono); font-size: 13px; line-height: 1
 <div class="wrap">
   <header>
     <h1>Contain the Spread</h1>
-    <span class="num" id="num">Board 1 of 3</span>
+    <nav class="days" id="days" aria-label="Boards"></nav>
   </header>
   <p class="rule"><b>Drop one wall, then the glow spreads</b> into every open square next to it. Seal it in and lose as few squares as you can. The <span style="color:var(--star)">★</span> lantern can't be walled, and losing it costs 4.</p>
   <div class="key" aria-hidden="true">
@@ -280,6 +285,15 @@ const BOARDS = [
 . . G . . # .
 . # # . # # .
 . . . . . . .`,
+`. . . . . . . . .
+. . . . . . . . .
+. # # # # # # # .
+. # . . . . . # .
+. # . * . . # . .
+. # . . . G . # .
+. # . . . . . . .
+. # . # # # # # .
+. . . . . . . . .`,
 ];
 
 
@@ -303,7 +317,7 @@ function setup(d, saved) {
   par = solve(b, newState(b));
   firstTry = store.get("cts-v1-day-" + d);
   practice = !!(saved && saved.practice);
-  $("num").textContent = `Board ${d} of ${BOARDS.length}`;
+  renderDays();
   const board = $("board");
   board.style.setProperty("--cols", b.w);
   board.innerHTML = ""; cells = [];
@@ -318,6 +332,17 @@ function setup(d, saved) {
   for (const m of moves) step(m, true);
   fresh.clear(); placedAt = -1;
   render();
+}
+
+function renderDays() {
+  const nav = $("days"); nav.innerHTML = "";
+  BOARDS.forEach((_, k) => {
+    const n = k + 1, a = document.createElement("a");
+    a.href = "#day-" + n;
+    a.innerHTML = (n === 4 ? "Hard" : `Board ${n}`) + (store.get("cts-v1-day-" + n) ? '<span class="done" aria-label="played">✓</span>' : "");
+    if (n === day) a.setAttribute("aria-current", "page");
+    nav.appendChild(a);
+  });
 }
 
 // Place a wall and spread; quiet = rebuilding from saved moves.
@@ -341,6 +366,7 @@ function tap(i) {
   if (isSealed(b, s) && !practice && !firstTry) {
     firstTry = { moves: s.moves.slice(), lost: score(b, s), at: Date.now() };
     store.set("cts-v1-day-" + day, firstTry);
+    renderDays();
   }
   render();
   snapshot();
@@ -419,7 +445,7 @@ function showResult() {
   $("bAgain").textContent = practice ? "Try again" : "Try again for fun";
   $("note").textContent = practice
     ? "Practice run. Your result for the group chat is still your first try."
-    : "Your first try is the one that counts. Board " + (day < BOARDS.length ? (day + 1) + " comes tomorrow." : day + " was the last one. Thanks for playing!");
+    : "Your first try is the one that counts. " + (day < BOARDS.length ? (day === 3 ? "Want more? Try the Hard board up top." : `Board ${day + 1} is up top when you're ready.`) : "That was the last board. Thanks for playing!");
 }
 
 function replay(moves) {
