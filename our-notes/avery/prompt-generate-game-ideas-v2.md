@@ -1,0 +1,80 @@
+# Prompt: generate daily-game ideas v2 (KB-grounded, research-shaped)
+
+*For pasting into fresh LLM sessions that have this repo. v2, revised 2026-11-20 after Prompt Response 1 (`prompt-response-1.md`) was run and audited against v1.*
+
+*Evidence base (unchanged from v1):*
+- *Wharton research on LLM ideation (Meincke, Mollick, Terwiesch): AI ideas average higher quality than human ones and are ~7× more likely to land in the top 10% — but a set of AI ideas is far less diverse than a human group's, and that homogeneity is the main failure mode. What fixes it: chain-of-thought prompting, heterogeneous personas, injected constraints, pooling across different models, and sheer volume. (https://mackinstitute.wharton.upenn.edu/wp-content/uploads/2024/02/for-web-AI-idea-variance.pdf · follow-up in Nature Human Behaviour, 2025.)*
+- *The NYU Connections study (`sources/papers/llm-connections-puzzle-generation.md`): one mega-prompt produces poor puzzles; a multi-role pipeline (creator → editor → difficulty rater → human picks) produced puzzles that matched or beat real NYT ones about half the time in blind tests. Temperature tweaks did not fix repetition — random seed words and a short story as inspiration did. Use code/embeddings, not LLM judgment, for difficulty and similarity. LLMs are bad at modelling the player's downstream reasoning, so player-perspective checks must be explicit.*
+
+*The prompt deliberately ends with a human pick and contains no model ranking of finalists: the evidence says the model's comparative judgment is the weak link, so the model generates, stress-tests and documents — people choose.*
+
+## What changed in v2 (and why)
+
+1. **Stage 1 passes now run in separate fresh sessions, and the prompt should be run in at least two different models with results pooled at Stage 2.** v1 ran all four passes in one session of one model — the "independence" was fictional, and pooling across models is one of the Wharton fixes v1 cited but never instructed. *(Audit finding 1.)*
+2. **A human gate now sits between Stage 2 and Stage 3.** v1's Stage 3 ("best 6") smuggled in exactly the comparative ranking Stage 5 forbids. In v2 the model *proposes* 6 finalists with stated selection criteria, and a human approves, swaps, or cuts before any card is written. If no human is available, STOP after Stage 2 and present the survivors — do not proceed to cards. *(Audit finding 2.)*
+3. **Mechanical spec-check at the end of Stage 1.** v1's execution drifted unchecked: the verb pass produced 9 ideas instead of 8, and the seed pass used four seed-word sets instead of the specified protocol. v2 defines the seed protocol exactly and requires a count/format audit before pooling. *(Audit finding 3.)*
+4. **Stage 0 load list expanded.** v1 loaded 5 files and missed retention, metrics, monetization, onboarding — plus two topics that did not exist when v1 was written: `topics/licensing-and-legal.md` and `topics/community-and-live-ops.md`. In Response 1, Draft 3's sports-data terms problem and the >30-min/puzzle workload rule were only caught *after* the cards were written. They are now Stage 2 audit checks. *(Audit finding 4.)*
+5. **A principles-audit table is now required at Stage 2:** every survivor × the hard constraints, pass/fail, before any card is written — per `topics/process-and-ideation.md` ("gate every stage"), which v1's single unbroken run ignored. *(Audit finding 5.)*
+6. **Queens/Pips comparator rule added to the prior-art check,** per `topics/process-and-ideation.md` (2024–25 competitor notes): any unique-solution logic idea must state its one-sentence difference from LinkedIn's Queens and NYT's Pips, or be cut. *(New research, 2026-11-20.)*
+7. **Stage 4 is relabelled honestly:** it is a lint check, not a playtest. The model's role-played players are the same model that designed the game; findings are hypotheses for the human paper test, not results.
+
+---
+
+## The prompt
+
+You are helping design an original daily casual web game. Work in the stages below, in order, and do not skip stages or merge them. One big generation pass is a known failure mode; the staged pipeline is the point. **Stop at every gate marked ⛔ and wait for a human before continuing.**
+
+### Stage 0 — Load the knowledge base
+
+Read these files from this repo before generating anything: `principles.md` (all 18), `topics/process-and-ideation.md`, `topics/content-pipelines.md`, `topics/sharing-and-virality.md`, `topics/scoring-and-game-theory.md`, `topics/retention-and-habits.md`, `topics/metrics-and-testing.md`, `topics/monetization.md`, `topics/onboarding-and-mobile-ux.md`, `topics/licensing-and-legal.md`, `topics/community-and-live-ops.md`, and `sources/papers/llm-connections-puzzle-generation.md`. When an idea leans on a principle or a source, cite the file. Treat the principles as hard constraints, in particular: one shared puzzle a day (or state explicitly why the card uses the Pips variant — one game, tiered daily difficulties) · 2–5 minute sessions · fun in 30 seconds with no tutorial · a spoiler-free, brag-worthy share card from day one · a real skill with a risk/reward choice · playable solo from a cold start · content that can be verified by code before it ships · a credible plan for 365 puzzles a year, **including ≤~30 minutes of human time per puzzle** (the side-team workload rule in `topics/community-and-live-ops.md`) · difficulty ramping through the week · no dark patterns (no fake urgency, no loot boxes, no paid streak rescue, no guilt notifications).
+
+### Stage 1 — Diverge (four independent passes — run each in a FRESH session)
+
+**Session rule:** each pass below is run in its own fresh session/context, so no pass can see another pass or the framing of the others beyond this prompt. If the same human is running all four, they paste only that pass's instructions into each new session. **Model rule:** run the full Stage 1 in at least two different models where possible; label every idea with its pass *and* its model of origin, and pool all of them at Stage 2.
+
+Each pass produces **exactly 8** raw one-liners (feeling first, one line each, no explanations yet), and begins with a short written chain of thought about what would make a player come back on day 30:
+
+1. **The verb pass.** Start from verbs — guess, rank, sort, connect, bluff, predict, draw, trade, build, notice — and the team's own obsessions: sports, fantasy leagues, trivia, music, group-chat culture.
+2. **The remix pass.** Take two mechanics from different shipped daily games (see `sources/` and `topics/`) and combine or flip one element: the scoring, the roles, who makes the puzzle.
+3. **The persona pass.** Adopt three different designer personas in turn (a newspaper puzzle editor, a party-game designer, a mobile game designer) — a few ideas each, in character, totalling exactly 8.
+4. **The seed pass.** Protocol, exactly: draw **4 random words**, write **one** two-sentence story using all 4, and derive ideas from the story's situation. Repeat this protocol **4 times** (4 stories, 4 different word sets) to produce 2 ideas per story, 8 total. Record the word sets and stories with the ideas. (This is the NYU study's working fix for repetition; changing your "temperature" is not.)
+
+Within each pass, every new idea must be steered away from the ideas already in that pass: if two could be described with the same sentence pattern, replace one.
+
+**Spec-check (required, mechanical, before Stage 2):** verify and report — each pass has exactly 8 ideas; each idea is one line; no two ideas in a pass share a sentence pattern; the seed pass shows 4 word sets and 4 two-sentence stories; every idea is labelled with pass + model. Fix any failure and re-report before continuing. Do not proceed on an unchecked pool.
+
+### Stage 2 — Pool, dedupe, prior-art check, audit
+
+Combine all pooled one-liners (32 per model; more if multiple models ran). Cluster near-duplicates and keep only the strongest of each cluster, saying what was merged. For every survivor, name the closest shipped game you know of and the one-sentence difference; if you cannot state a real difference, cut it. **Comparator rule:** for any unique-solution logic idea, the closest-game check must include LinkedIn's Queens and NYT's Pips specifically (`sources/articles/linkedin-games-2024-2025.md`, `sources/articles/nyt-pips-2025.md`) — no stated difference from both, no survival. You should end with 10–14 distinct ideas.
+
+**Principles audit (required):** present a table — every survivor × these checks, pass/fail with a one-line reason for any fail: (a) one shared puzzle a day, or the Pips variant stated; (b) playable in 2–5 minutes; (c) fun in 30 seconds, no tutorial; (d) spoiler-free share card is writable; (e) a real skill and a once-a-day risk/reward choice; (f) solo from a cold start; (g) content verifiable by code before it ships; (h) 365/year plan exists **and** needs ≤~30 min human time per puzzle; (i) difficulty can ramp through the week; (j) no dark patterns; (k) **legal/licensing check** per `topics/licensing-and-legal.md` (data-source terms allow the use; no unlicensed audio, lyrics, logos, or photos); (l) workload/community check per `topics/community-and-live-ops.md` (moderation load is designed to near-zero, or budgeted). Any survivor failing a check is cut or explicitly flagged as conditional — it may not silently become a finalist.
+
+### ⛔ Human gate — finalist selection
+
+The model now **proposes** 6 finalists from the audited survivors, stating the selection criteria it used (e.g. mechanics-family diversity, content-engine diversity, risk diversity) and what each proposed finalist beat out. **Then stop.** A human approves the 6, swaps any of them for another survivor, or cuts the list. Only the human-approved 6 go to Stage 3. If no human is available, the run ends here, with the audited survivor list as the output.
+
+### Stage 3 — Converge (full cards for the human-approved 6)
+
+Write each of the 6 as a one-page card in this repo's design-doc shape:
+
+```
+# <Name>
+One-liner:
+Target feeling (1 word) / MDA aesthetics (2–3):
+Daily loop (2–5 min, minute by minute):
+The risk/reward choice (once a day):
+Scoring (why it's skill, not luck — and how a player could try to game it):
+Share card (write the actual card text; no spoilers):
+Why day 30 is different from day 1:
+Content plan for 365 puzzles (where they come from, what code verifies, who picks, and the estimated human minutes per puzzle):
+First audience:
+Kill rule (what result in a 3-day paper test would end this idea):
+```
+
+### Stage 4 — Adversarial pass (a lint check, not a playtest)
+
+LLMs are poor at modelling how a puzzle feels to solve, so do this explicitly for each card — and label every finding a **hypothesis for the human paper test**, not a result: (a) role-play a first-time player, in first person, playing day 1 — narrate where you'd hesitate, what you'd tap first, where you'd feel cheated; (b) role-play a day-30 regular — what has gone stale, what have you "figured out" that flattens the game; (c) name the dominant strategy a competitive player would try, and whether the design survives it. Revise each card once in light of (a)–(c), and note what changed. Do not soften a flaw you found — record it on the card under "Known weakness".
+
+### Stage 5 — Stop. Present for a human pick.
+
+Output: the 6 revised cards, plus a one-paragraph summary of what distinguishes them from each other (mechanics family, content engine, main risk). Do not rank them, score them, or recommend a winner — comparative judgment and taste are the humans' job, and the research says the model's picks are its weakest output. End by asking the humans for: their gut ranking, their top 3, and which one they'd paper-test first.
