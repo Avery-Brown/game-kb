@@ -85,6 +85,9 @@ h1 { font-family: var(--display); font-weight: 800; font-size: 1.55rem; letter-s
 .cell.ghost::after { content: ""; position: absolute; inset: 30%; border-radius: 50%; background: var(--ghost); opacity: .35; }
 .cell.glow { background: radial-gradient(circle at 50% 45%, var(--glow-hot), var(--glow) 70%); box-shadow: 0 0 10px -2px var(--glow); }
 .cell.wall { background: var(--ice); box-shadow: inset 0 -3px 0 rgba(0,0,0,.18), inset 0 2px 0 rgba(255,255,255,.35); }
+.cell .wn { font: 700 clamp(11px, 3.6vw, 16px) var(--mono); color: #fff; line-height: 1; }
+.cell.wall.undo { cursor: pointer; outline: 2px dashed var(--ice); outline-offset: 2px; }
+.cell.wall.undo::after { content: "↩"; position: absolute; top: 1px; right: 3px; font-size: 10px; color: #fff; opacity: .85; }
 .cell.lantern .star { color: var(--star); font-size: clamp(16px, 5.5vw, 26px); line-height: 1; position: relative; z-index: 1; }
 .cell.glow.lantern .star { color: #5a2a00; }
 .cell.fresh { animation: catch .32s ease-out; }
@@ -119,7 +122,7 @@ pre.share { margin: 0; font-family: var(--mono); font-size: 13px; line-height: 1
     <h1>Contain the Spread</h1>
     <nav class="days" id="days" aria-label="Boards"></nav>
   </header>
-  <p class="rule"><b>Drop one wall, then the glow spreads</b> into every open square next to it. Seal it in and lose as few squares as you can. The <span style="color:var(--star)">★</span> lantern can't be walled, and losing it costs 4.</p>
+  <p class="rule"><b>Drop one wall, then the glow spreads</b> into every open square next to it. Seal it in and lose as few squares as you can. Changed your mind? Tap your last wall to take it back. The <span style="color:var(--star)">★</span> lantern can't be walled, and losing it costs 4.</p>
   <div class="key" aria-hidden="true">
     <span><i class="chip g"></i>glow</span>
     <span><i class="chip n"></i>where it goes next</span>
@@ -310,13 +313,14 @@ function dayFromHash() {
   return d >= 1 && d <= BOARDS.length ? d : 1;
 }
 
-let day, b, par, s, cells = [], replaying = false, practice = false, firstTry = null, fresh = new Set(), placedAt = -1, frontCount = 0;
+let day, b, par, s, cells = [], replaying = false, practice = false, firstTry = null, fresh = new Set(), placedAt = -1, frontCount = 0, undos = 0;
 
 function setup(d, saved) {
   day = d; b = parseBoard(BOARDS[d - 1]);
   par = solve(b, newState(b));
   firstTry = store.get("cts-v1-day-" + d);
   practice = !!(saved && saved.practice);
+  undos = saved && saved.moves ? (saved.undos || 0) : (!practice && firstTry ? (firstTry.undos || 0) : 0);
   renderDays();
   const board = $("board");
   board.style.setProperty("--cols", b.w);
@@ -357,14 +361,24 @@ function step(i, quiet) {
 }
 function anyWall() { for (let i = 0; i < b.size; i++) if (canWall(b, s, i)) return true; return false; }
 
+function lastWall() { return s.moves.length ? s.moves[s.moves.length - 1] : -1; }
+function undo() {
+  const moves = s.moves.slice(0, -1);
+  s = newState(b); frontCount = 0;
+  for (const m of moves) step(m, true);
+  undos++; fresh.clear(); placedAt = -1;
+  render();
+}
+
 function tap(i) {
+  if (!replaying && !isSealed(b, s) && i === lastWall()) { undo(); return; }
   if (replaying || isSealed(b, s) || !canWall(b, s, i)) {
     if (!replaying && i === b.lantern && !isSealed(b, s) && !s.glow[i]) $("hint").textContent = "The lantern can't be walled. Protect it by walling around it.";
     return;
   }
   step(i, false);
   if (isSealed(b, s) && !practice && !firstTry) {
-    firstTry = { moves: s.moves.slice(), lost: score(b, s), at: Date.now() };
+    firstTry = { moves: s.moves.slice(), lost: score(b, s), undos, at: Date.now() };
     store.set("cts-v1-day-" + day, firstTry);
     renderDays();
   }
@@ -374,22 +388,29 @@ function tap(i) {
 
 function paint(state, mark) {
   const f = isSealed(b, state) ? [] : frontier(b, state);
+  const live = state === s && !replaying && !isSealed(b, state);
   for (let i = 0; i < b.size; i++) {
     const c = cells[i];
     const cls = ["cell"];
     let label;
     if (b.rock[i]) { cls.push("rock"); label = "rock"; }
-    else if (state.wall[i]) { cls.push("wall"); label = "wall"; if (i === placedAt && !replaying) cls.push("placed"); }
+    else if (state.wall[i]) {
+      const n = state.moves.indexOf(i) + 1;
+      cls.push("wall"); label = "wall " + n;
+      if (i === placedAt && !replaying) cls.push("placed");
+      if (live && i === state.moves[state.moves.length - 1]) { cls.push("undo"); label += ", tap to take it back"; }
+    }
     else if (state.glow[i]) { cls.push("glow"); label = "glow"; if (fresh.has(i)) cls.push("fresh"); }
     else if (f.includes(i)) { cls.push("ghost"); label = "glow goes here next"; }
     else label = "open";
     if (i === b.lantern) { cls.push("lantern"); label = (state.glow[i] ? "lantern, lost" : "lantern") + (f.includes(i) ? ", glow goes here next" : ""); }
     if (mark === i) cls.push("mark");
     c.className = cls.join(" ");
-    c.innerHTML = i === b.lantern ? '<span class="star" aria-hidden="true">★</span>' : "";
+    c.innerHTML = i === b.lantern ? '<span class="star" aria-hidden="true">★</span>'
+      : state.wall[i] && !b.rock[i] ? `<span class="wn" aria-hidden="true">${state.moves.indexOf(i) + 1}</span>` : "";
     const y = (i / b.w | 0) + 1, x = i % b.w + 1;
     c.setAttribute("aria-label", `Row ${y}, column ${x}: ${label}`);
-    c.disabled = replaying || isSealed(b, state) || !canWall(b, state, i);
+    c.disabled = !(live && (canWall(b, state, i) || i === state.moves[state.moves.length - 1]));
   }
 }
 
@@ -402,7 +423,8 @@ function render() {
   if (!done) {
     $("hint").textContent = s.turn === 0
       ? "Tap a square to drop a wall. Outlined squares are where the glow goes next."
-      : f.length === 1 ? "One gap left. Wall it to seal the glow in." : `The glow will take ${f.length} squares next turn unless you block one.`;
+      : (f.length === 1 ? "One gap left. Wall it to seal the glow in." : `The glow will take ${f.length} squares next turn unless you block one.`)
+        + (s.moves.length ? ` Tap wall ${s.moves.length} to undo it.` : "");
     $("result").hidden = true;
     return;
   }
@@ -425,13 +447,13 @@ function shareText(rec) {
   return [
     `Contain the Spread #${day}`,
     `${fires} ${lost} lost${star ? " + ★ lantern (+4)" : ""} · par ${par.best} ${over === 0 ? "✅" : `(+${over})`}`,
-    `${star ? "💥 lantern lost" : "⭐ lantern saved"} · ${st.chased ? "🏃 chased the front" : "🧱 fenced ahead"} · ${st.walls} walls`,
+    `${star ? "💥 lantern lost" : "⭐ lantern saved"} · ${st.chased ? "🏃 chased the front" : "🧱 fenced ahead"} · ${st.walls} walls${rec.undos ? ` · ↩️ ${rec.undos} undo${rec.undos === 1 ? "" : "s"}` : ""}`,
     SHARE_URL + "#day-" + day,
   ].join("\n");
 }
 
 function showResult() {
-  const rec = practice ? { moves: s.moves } : (firstTry || { moves: s.moves });
+  const rec = practice ? { moves: s.moves, undos } : (firstTry || { moves: s.moves, undos });
   let t = newState(b); for (const m of rec.moves) t = play(b, t, m);
   const sc = score(b, t), over = sc - par.best, star = lanternLost(b, t);
   $("result").hidden = false;
@@ -466,7 +488,7 @@ function replay(moves) {
 
 $("bMine").addEventListener("click", () => replay((practice ? s : (firstTry || s)).moves));
 $("bPar").addEventListener("click", () => replay(par.line));
-$("bAgain").addEventListener("click", () => { practice = true; s = newState(b); fresh.clear(); placedAt = -1; render(); snapshot(); });
+$("bAgain").addEventListener("click", () => { practice = true; undos = 0; s = newState(b); fresh.clear(); placedAt = -1; render(); snapshot(); });
 $("bCopy").addEventListener("click", () => {
   const text = $("share").textContent, btn = $("bCopy");
   const done = ok => { btn.textContent = ok ? "Copied" : "Select the text above and copy it"; setTimeout(() => btn.textContent = "Copy result for the group chat", 2200); };
@@ -475,7 +497,7 @@ $("bCopy").addEventListener("click", () => {
 });
 function selectShare() { const r = document.createRange(); r.selectNodeContents($("share")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
 
-function snapshot() { return { day, moves: s.moves.slice(), practice }; }
+function snapshot() { return { day, moves: s.moves.slice(), practice, undos }; }
 window.claude?.hot?.snapshot?.(snapshot);
 window.addEventListener("hashchange", () => setup(dayFromHash()));
 function start(data) { const d = data && data.day ? data.day : dayFromHash(); setup(d, data && data.day === dayFromHash() ? data : null); }
