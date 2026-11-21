@@ -42,7 +42,6 @@ Read `principles.md` first. Access levels: full = read firsthand · partial = au
 | [gdc-2023-beach-buggy-200m-players](sources/talks/gdc-2023-beach-buggy-200m-players.md) | talk | stub | 10 years of organic indie growth, no paid acquisition (overview only) |
 | [gdc-2023-good-numbers](sources/talks/gdc-2023-good-numbers.md) | talk | partial (source articles read; talk unwatched) | Choosing progressions, not values: linear/polynomial/exponential families and their proportional gaps |
 | [game-makers-toolkit](sources/talks/game-makers-toolkit.md) | video | stub | Videos not yet picked |
-| [farout-teardown-2026-11-20](sources/apps/farout-teardown-2026-11-20.md) | app teardown | full (static decompile) | Krillion copy's real rules: bundled rarity priors (not live), 10/25/50/75/100 tiers at 12/3/0.7/0.15%, length-scaled typo budget, blocklist with reasons, share format, monthly streak restore |
 | [linkedin-games-2024-2025](sources/articles/linkedin-games-2024-2025.md) | article | partial | LinkedIn's six daily games; Queens/Tango logic beat wordplay; self-reported 84%/80% return rates (existing players, not cohorts); borrowed-graph leaderboards |
 | [nyt-strands-2024](sources/articles/nyt-strands-2024.md) | article | partial | Strands: game-jam origin, hand-made + software-checked boards, 1.3B plays in year 1 |
 | [nyt-pips-2025](sources/articles/nyt-pips-2025.md) | article | partial | Pips: NYT's first original logic puzzle; three daily difficulties instead of one puzzle; ~15 months pitch to launch |

@@ -5,7 +5,6 @@
 ## Krillion's mechanics (reference)
 - 7 open-ended prompts a day ("name a pasta dish"), 25 seconds each.
 - Rarity tiers: Plankton 10 → Schooler 30 → Rare 60 → Deep Cut 85 → One in a Krillion 100. Invalid answers score 0.
-- **Farout (the App Store/Play copy), from its code:** 30 s rounds, tiers 10/25/50/75/100 at ≥12% / 3% / 0.7% / 0.15% estimated share. Rarity comes from per-answer priors bundled with the questions (not live), blended with crowd counts at 300 pseudo-votes. Typo budget 0/1/2 edits by length; a blocklist with reasons. → [farout-teardown](../sources/apps/farout-teardown-2026-11-20.md)
 - Accepts aliases it doesn't publish. Sources: [answer site](https://www.thewordfinder.com/misc-solvers/krillion-answers/), [guide](https://aiidelist.com/blog/krillion-game-guide-how-to-play-rare-answers.md). One guide says rarity isn't simply the % of players who gave an answer.
 
 ## Concepts
